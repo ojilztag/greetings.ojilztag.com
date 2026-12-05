@@ -92,7 +92,8 @@ input[type=file]{padding:11px;background:#071d16;border:1px dashed #a68c51;color
 @media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr);width:min(720px,calc(100% - 2*var(--layout-gutter)));gap:16px}.preview-section{position:static;grid-row:2}.section{padding:var(--panel-pad)}.card-wrap{width:min(100%,var(--frame-max))}}
 @media(max-width:420px){.top{padding:23px 14px 12px}.brand-logo{display:none}.brand-logo-image{display:none}.hero{font-size:clamp(43px,12vw,56px)}.intro{font-size:12px}.shell{width:calc(100% - 2*var(--layout-gutter));margin-top:10px}.section{padding:var(--panel-pad);border-radius:15px}.section-title{font-size:19px}.actions{grid-template-columns:1fr}.actions .wide{grid-column:auto}.row{gap:7px}.btn-small{padding:8px 10px;font-size:11px}.template-grid{gap:8px}.template-choice{gap:8px;padding:8px}.template-choice[aria-pressed="true"]{padding:7px}.template-thumb{width:clamp(48px,15vw,58px)}.card-wrap{width:100%}.card-tag{max-width:100%;font-size:9px;letter-spacing:.6px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
- .template-load-more{display:block;width:min(100%,320px);min-height:46px;margin:14px auto 4px;padding:11px 18px;border:1px solid #d9bd79;border-radius:12px;background:linear-gradient(120deg,#f5e6bb,#d5ad62);color:#14251b;font:800 12px "DM Sans",sans-serif;cursor:pointer;box-shadow:0 6px 18px #0002;transition:transform .18s,filter .18s}.template-load-more:hover{filter:brightness(1.05)}.template-load-more:disabled{opacity:.72;cursor:wait}.template-load-more.is-loading:before{content:"";display:inline-block;width:12px;height:12px;margin-right:9px;border:2px solid #14251b55;border-top-color:#14251b;border-radius:50%;vertical-align:-2px;animation:uploadspin .7s linear infinite}.template-load-more[hidden]{display:none}
+ .catalogue-pagination{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:12px}.catalogue-page-btn{min-height:40px;padding:8px 12px;border:1px solid #d9bd7977;border-radius:10px;background:#0b2a1e;color:#f5e5bd;font-size:11px;font-weight:800;cursor:pointer}.catalogue-page-btn:disabled{opacity:.38;cursor:not-allowed}.catalogue-page-label{color:#d8c6a5;font-size:11px;font-weight:700;text-align:center;white-space:nowrap}@media(max-width:420px){.catalogue-pagination{gap:6px}.catalogue-page-btn{padding:7px 8px;font-size:10px}}
+.template-load-more{display:block;width:min(100%,320px);min-height:46px;margin:14px auto 4px;padding:11px 18px;border:1px solid #d9bd79;border-radius:12px;background:linear-gradient(120deg,#f5e6bb,#d5ad62);color:#14251b;font:800 12px "DM Sans",sans-serif;cursor:pointer;box-shadow:0 6px 18px #0002;transition:transform .18s,filter .18s}.template-load-more:hover{filter:brightness(1.05)}.template-load-more:disabled{opacity:.72;cursor:wait}.template-load-more.is-loading:before{content:"";display:inline-block;width:12px;height:12px;margin-right:9px;border:2px solid #14251b55;border-top-color:#14251b;border-radius:50%;vertical-align:-2px;animation:uploadspin .7s linear infinite}.template-load-more[hidden]{display:none}
  .occasion-fixed{border:1px solid #d8bd79a8;background:linear-gradient(135deg,#153f32,#0b2b22);color:#f7e6b5;border-radius:12px;padding:13px 15px;font:700 15px "DM Sans",Arial,sans-serif;text-align:center;box-shadow:inset 0 1px #ffffff18}
 
 /* Premium template chooser: English-only catalogue, readable mobile layout. */
@@ -311,7 +312,11 @@ input[type=file]{padding:11px;background:#071d16;border:1px dashed #a68c51;color
    <div class="catalogue-accordion-content">
    <p class="help" style="margin:0 0 12px">Choose your preferred greeting card template first. Each design keeps its own festive layout, colours and decorations.<span class="ml" lang="ml">100+ സൗജന്യ ടെംപ്ലേറ്റുകൾ — ഓരോന്നിനും തനതായ നിറക്കൂട്ട്, ആഘോഷ അലങ്കാരം, ഫോട്ടോ ഫ്രെയിം ശൈലി. എല്ലാം ഒരേ മനോഹരമായ കാർഡ് വലുപ്പത്തിൽ.</span></p>
    <div class="template-grid" id="templateGrid" aria-label="Choose from 100+ Free Christmas card templates"></div>
-   <button class="template-load-more" id="templateLoadMore" type="button">Load More Designs · 10 / 100</button>
+   <div class="catalogue-pagination" id="templatePagination">
+    <button class="catalogue-page-btn" id="templatePrevious" type="button" disabled>Previous 10</button>
+    <span class="catalogue-page-label" id="templatePageLabel">1–10 / 100</span>
+    <button class="catalogue-page-btn" id="templateNext" type="button">Next 10</button>
+   </div>
    <div class="status" id="templateStatus" aria-live="polite">Template 01 · Selected</div>
    </div>
   </details>
@@ -322,8 +327,12 @@ input[type=file]{padding:11px;background:#071d16;border:1px dashed #a68c51;color
    <div class="quick-shape-grid" id="quickShapeGrid" aria-label="8 quick photo frame presets"></div>
    <p class="help">8 Quick Presets</p>
    <div class="photo-shape-collections" id="photoShapeCollections" aria-label="100 additional photo frame shapes"></div>
+   <div class="catalogue-pagination" id="photoShapePagination">
+    <button class="catalogue-page-btn" id="photoShapePrevious" type="button" disabled>Previous 10</button>
+    <span class="catalogue-page-label" id="photoShapePageLabel">1–10 / 100</span>
+    <button class="catalogue-page-btn" id="photoShapeNext" type="button">Next 10</button>
+   </div>
    <div class="status" id="photoShapeStatus" aria-live="polite">Template Default · Selected</div>
-   <button class="template-load-more photo-shape-load-more" id="photoShapeLoadMore" type="button">Load More Shapes · 10 / 100</button>
    </div>
   </details>
   <div class="field photo-first-field">
@@ -566,9 +575,9 @@ let activeTemplate=templates[0];
 let selectedTemplateIndex=0;
 const design={name:activeTemplate.name,a:activeTemplate.bg,b:activeTemplate.bg2,gold:activeTemplate.accent};
 
-// Render the shuffled catalogue in deliberate batches of ten.
-// Selecting a tile brings its updated photo-frame preview into view.
+// Show exactly ten shuffled templates at a time; navigation replaces the current page.
 const TEMPLATE_BATCH_SIZE=10;
+let templatePageIndex=0;
 let renderedTemplateCount=0;
 function templateChoiceMarkup(t,index){return `
   <button class="template-choice" type="button" data-template-index="${index}" aria-pressed="${index===selectedTemplateIndex?'true':'false'}" aria-label="Choose ${String(index+1).padStart(2,'0')} ${t.name}">
@@ -586,40 +595,37 @@ function templateChoiceMarkup(t,index){return `
   </button>`;}
 function renderTemplateBatch(){
  const grid=$('templateGrid');if(!grid)return;
- const end=Math.min(renderedTemplateCount+TEMPLATE_BATCH_SIZE,templates.length);
- const fragment=document.createDocumentFragment();
- for(let index=renderedTemplateCount;index<end;index++){const holder=document.createElement('div');holder.innerHTML=templateChoiceMarkup(templates[index],index).trim();fragment.appendChild(holder.firstElementChild);}
+ const start=templatePageIndex*TEMPLATE_BATCH_SIZE,end=Math.min(start+TEMPLATE_BATCH_SIZE,templates.length);
+ const fragment=document.createDocumentFragment();grid.innerHTML='';
+ for(let index=start;index<end;index++){const holder=document.createElement('div');holder.innerHTML=templateChoiceMarkup(templates[index],index).trim();fragment.appendChild(holder.firstElementChild);}
  grid.appendChild(fragment);renderedTemplateCount=end;applyPhotoShapeGlyphs(grid);
- const more=$('templateLoadMore');if(more){more.hidden=renderedTemplateCount>=templates.length;more.textContent=renderedTemplateCount>=templates.length?'All '+templates.length+' designs loaded':`Load More Designs · ${renderedTemplateCount} / ${templates.length}`;}
+ const previous=$('templatePrevious'),next=$('templateNext'),label=$('templatePageLabel');
+ if(previous)previous.disabled=templatePageIndex===0;
+ if(next)next.disabled=end>=templates.length;
+ if(label)label.textContent=(start+1)+'–'+end+' / '+templates.length;
 }
 function ensureTemplateBatchThrough(index){
  const target=Math.max(0,Math.min(templates.length-1,Number(index)||0));
- while(renderedTemplateCount<=target&&renderedTemplateCount<templates.length)renderTemplateBatch();
+ templatePageIndex=Math.floor(target/TEMPLATE_BATCH_SIZE);renderTemplateBatch();
  const grid=$('templateGrid');
  grid?.querySelectorAll('[data-template-index]').forEach(button=>button.setAttribute('aria-pressed',Number(button.dataset.templateIndex)===selectedTemplateIndex?'true':'false'));
 }
 function renderTemplateChoices(){
- const grid=$('templateGrid');if(!grid)return;grid.innerHTML='';renderedTemplateCount=0;
+ const grid=$('templateGrid');if(!grid)return;templatePageIndex=0;renderedTemplateCount=0;
  if(!grid.dataset.bound){
- grid.addEventListener('click',event=>{
-  const button=event.target.closest('[data-template-index]');
-  if(!button)return;
-  const index=Number(button.dataset.templateIndex);
-  if(!Number.isInteger(index)||!templates[index])return;
-  activeTemplate=templates[index];
-  selectedTemplateIndex=index;
-  Object.assign(design,{name:activeTemplate.name,a:activeTemplate.bg,b:activeTemplate.bg2,gold:activeTemplate.accent});
-  grid.querySelectorAll('[data-template-index]').forEach(item=>item.setAttribute('aria-pressed',Number(item.dataset.templateIndex)===index?'true':'false'));
-  setStatus('templateStatus',`Template ${String(index+1).padStart(2,'0')} · ${activeTemplate.name} selected`);
-  $('previewTemplateName').textContent=String(index+1).padStart(2,'0')+' · '+activeTemplate.name;
-  $('previewConcept').textContent=activeTemplate.conceptEn;
-  drawCard();
-  // Keep the expanded catalogue intact so preview/return never hides the selected design.
-  returnToGreetingCardPreview();
-  greetingCreatedTracked=false;
- });
- grid.dataset.bound='true';
- const more=$('templateLoadMore');if(more&&!more.dataset.bound){const loadNext=()=>{if(more.disabled||more.hidden)return;more.disabled=true;more.classList.add('is-loading');more.textContent='Loading designs…';requestAnimationFrame(()=>requestAnimationFrame(()=>{renderTemplateBatch();more.disabled=false;more.classList.remove('is-loading');}));};more.addEventListener('click',loadNext);more.dataset.bound='true';}
+  grid.addEventListener('click',event=>{
+   const button=event.target.closest('[data-template-index]');if(!button)return;
+   const index=Number(button.dataset.templateIndex);if(!Number.isInteger(index)||!templates[index])return;
+   activeTemplate=templates[index];selectedTemplateIndex=index;
+   Object.assign(design,{name:activeTemplate.name,a:activeTemplate.bg,b:activeTemplate.bg2,gold:activeTemplate.accent});
+   grid.querySelectorAll('[data-template-index]').forEach(item=>item.setAttribute('aria-pressed',Number(item.dataset.templateIndex)===index?'true':'false'));
+   setStatus('templateStatus',`Template ${String(index+1).padStart(2,'0')} · ${activeTemplate.name} selected`);
+   $('previewTemplateName').textContent=String(index+1).padStart(2,'0')+' · '+activeTemplate.name;
+   $('previewConcept').textContent=activeTemplate.conceptEn;drawCard();returnToGreetingCardPreview();greetingCreatedTracked=false;
+  });
+  $('templatePrevious')?.addEventListener('click',()=>{if(templatePageIndex>0){templatePageIndex--;renderTemplateBatch();}});
+  $('templateNext')?.addEventListener('click',()=>{if((templatePageIndex+1)*TEMPLATE_BATCH_SIZE<templates.length){templatePageIndex++;renderTemplateBatch();}});
+  grid.dataset.bound='true';
  }
  renderTemplateBatch();
 }
@@ -780,15 +786,25 @@ function getPhotoCanvas(width=1200,height=1200){
   // Free browser-only background extension using the visitor's own cropped photo.
   // A blurred cover copy fills unused frame area; the full original crop is
   // drawn sharply on top, contained proportionally without cutting face/body.
-  const coverScale=Math.max(out.width/photo.naturalWidth,out.height/photo.naturalHeight);
-  const coverW=photo.naturalWidth*coverScale,coverH=photo.naturalHeight*coverScale;
-  const coverX=(out.width-coverW)/2,coverY=(out.height-coverH)/2;
-  c.save();
-  try{c.filter='blur(24px)';c.drawImage(photo,coverX-30,coverY-30,coverW+60,coverH+60);}
-  catch(_){c.filter='none';c.drawImage(photo,coverX,coverY,coverW,coverH);}
-  c.restore();
   const scale=Math.min(out.width/photo.naturalWidth,out.height/photo.naturalHeight);
   const dw=photo.naturalWidth*scale,dh=photo.naturalHeight*scale,dx=(out.width-dw)/2,dy=(out.height-dh)/2;
+  // Extend only the cropped photo's outer edge strips into any unused frame area.
+  // The exact 3:4 crop is then drawn once, sharply and fully contained above them.
+  c.save();
+  try{
+   c.filter='blur(8px)';
+   const edgeX=Math.max(1,Math.round(photo.naturalWidth*.035));
+   const edgeY=Math.max(1,Math.round(photo.naturalHeight*.035));
+   if(dx>0){
+    c.drawImage(photo,0,0,edgeX,photo.naturalHeight,0,dy,dx,dh);
+    c.drawImage(photo,photo.naturalWidth-edgeX,0,edgeX,photo.naturalHeight,dx+dw,dy,dx,dh);
+   }
+   if(dy>0){
+    c.drawImage(photo,0,0,photo.naturalWidth,edgeY,dx,0,dw,dy);
+    c.drawImage(photo,0,photo.naturalHeight-edgeY,photo.naturalWidth,edgeY,dx,dy+dh,dw,dy);
+   }
+  }catch(_){}
+  c.restore();
   c.drawImage(photo,dx,dy,dw,dh);
  }
  return out;
@@ -885,8 +901,8 @@ function resetPhotoShapeForTemplate(){
  document.querySelectorAll("[data-quick-shape]").forEach(button=>button.setAttribute("aria-pressed","false"));
  updatePhotoShapeSelection();
 }
-const PHOTO_SHAPE_INITIAL_BATCH_SIZE=10;
 const PHOTO_SHAPE_BATCH_SIZE=10;
+let photoShapePageIndex=0;
 let renderedPhotoShapeCount=0;
 function photoShapeChoiceMarkup(i){
  const button=document.createElement('button');button.type='button';button.className='photo-shape-choice';button.dataset.photoShapeIndex=String(i);
@@ -896,13 +912,14 @@ function photoShapeChoiceMarkup(i){
 }
 function renderPhotoShapeBatch(){
  const root=$('photoShapeCollections');if(!root)return;
- const fragment=document.createDocumentFragment();
- const batchSize=renderedPhotoShapeCount===0?PHOTO_SHAPE_INITIAL_BATCH_SIZE:PHOTO_SHAPE_BATCH_SIZE;
- const end=Math.min(renderedPhotoShapeCount+batchSize,PHOTO_FRAME_NAMES.length);
- for(let i=renderedPhotoShapeCount;i<end;i++)fragment.appendChild(photoShapeChoiceMarkup(i));
+ const start=photoShapePageIndex*PHOTO_SHAPE_BATCH_SIZE,end=Math.min(start+PHOTO_SHAPE_BATCH_SIZE,PHOTO_FRAME_NAMES.length);
+ const fragment=document.createDocumentFragment();root.innerHTML='';
+ for(let i=start;i<end;i++)fragment.appendChild(photoShapeChoiceMarkup(i));
  root.appendChild(fragment);renderedPhotoShapeCount=end;applyPhotoShapeGlyphs(root);updatePhotoShapeSelection();
- const more=$('photoShapeLoadMore');
- if(more){more.hidden=renderedPhotoShapeCount>=PHOTO_FRAME_NAMES.length;more.textContent=renderedPhotoShapeCount>=PHOTO_FRAME_NAMES.length?'All '+PHOTO_FRAME_NAMES.length+' shapes loaded':'Load More Shapes · '+renderedPhotoShapeCount+' / '+PHOTO_FRAME_NAMES.length;}
+ const previous=$('photoShapePrevious'),next=$('photoShapeNext'),label=$('photoShapePageLabel');
+ if(previous)previous.disabled=photoShapePageIndex===0;
+ if(next)next.disabled=end>=PHOTO_FRAME_NAMES.length;
+ if(label)label.textContent=(start+1)+'–'+end+' / '+PHOTO_FRAME_NAMES.length;
 }
 // Roadmap shortcuts: each compact step scrolls to its matching editor control.
 document.querySelector('.creation-roadmap')?.addEventListener('click',async event=>{
@@ -935,11 +952,11 @@ function returnToGreetingCardPreview(){
 }
 function resetTemplateListToFirstBatch(){
  const grid=$('templateGrid');if(!grid)return;
- grid.innerHTML='';renderedTemplateCount=0;renderTemplateBatch();
+ templatePageIndex=0;grid.innerHTML='';renderedTemplateCount=0;renderTemplateBatch();
 }
 function resetPhotoShapeListToFirstBatch(){
  const root=$('photoShapeCollections');if(!root)return;
- root.innerHTML='';renderedPhotoShapeCount=0;renderPhotoShapeBatch();
+ photoShapePageIndex=0;root.innerHTML='';renderedPhotoShapeCount=0;renderPhotoShapeBatch();
 }
 // Switching editor sections starts the other catalogue at its first batch.
 // Preview open/close does not call these functions, so returning from preview
@@ -978,15 +995,8 @@ function renderPhotoShapeCollections(){
   updatePhotoShapeSelection();drawCard();greetingCreatedTracked=false;
   returnToGreetingCardPreview();
  });
- const more=$('photoShapeLoadMore');
- if(more&&!more.dataset.bound){
-  more.addEventListener('click',()=>{
-   if(more.disabled||more.hidden)return;
-   more.disabled=true;more.classList.add('is-loading');more.textContent='Loading shapes…';
-   requestAnimationFrame(()=>requestAnimationFrame(()=>{renderPhotoShapeBatch();more.disabled=false;more.classList.remove('is-loading');}));
-  });
-  more.dataset.bound='true';
- }
+ $('photoShapePrevious')?.addEventListener('click',()=>{if(photoShapePageIndex>0){photoShapePageIndex--;renderPhotoShapeBatch();}});
+ $('photoShapeNext')?.addEventListener('click',()=>{if((photoShapePageIndex+1)*PHOTO_SHAPE_BATCH_SIZE<PHOTO_FRAME_NAMES.length){photoShapePageIndex++;renderPhotoShapeBatch();}});
  renderPhotoShapeBatch();
 }
 renderPhotoShapeCollections();
