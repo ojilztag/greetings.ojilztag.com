@@ -290,7 +290,7 @@ input[type=file]{padding:11px;background:#071d16;border:1px dashed #a68c51;color
    <ol class="roadmap-steps">
     <li><button type="button" class="roadmap-step" data-roadmap-target="photoInput"><span class="roadmap-number">01</span><span><b>Add a Photo</b><small>ഫോട്ടോ ചേർക്കുക</small></span><span class="roadmap-arrow">›</span></button></li>
     <li><button type="button" class="roadmap-step" data-roadmap-target="templateField"><span class="roadmap-number">02</span><span><b>Choose Card Template</b><small>കാർഡ് ഡിസൈൻ തിരഞ്ഞെടുക്കുക</small></span><span class="roadmap-arrow">›</span></button></li>
-    <li><button type="button" class="roadmap-step" data-roadmap-target="templateField"><span class="roadmap-number">03</span><span><b>Choose Colour &amp; Design</b><small>നിറവും കാർഡ് ഡിസൈനും</small></span><span class="roadmap-arrow">›</span></button></li>
+    <li><button type="button" class="roadmap-step" data-roadmap-target="photoShapeField"><span class="roadmap-number">03</span><span><b>Choose Photo Shape</b><small>ഫോട്ടോയുടെ ആകൃതി തിരഞ്ഞെടുക്കുക</small></span><span class="roadmap-arrow">›</span></button></li>
     <li><button type="button" class="roadmap-step" data-roadmap-target="recipientName"><span class="roadmap-number">04</span><span><b>Recipient’s Name</b><small>ലഭിക്കുന്നയാളുടെ പേര്</small></span><span class="roadmap-arrow">›</span></button></li>
     <li><button type="button" class="roadmap-step" data-roadmap-target="senderName"><span class="roadmap-number">05</span><span><b>Your Name</b><small>അയക്കുന്നയാളുടെ പേര്</small></span><span class="roadmap-arrow">›</span></button></li>
     <li><button type="button" class="roadmap-step" data-roadmap-target="messageChoice"><span class="roadmap-number">06</span><span><b>Choose or Edit Greeting</b><small>ആശംസ തിരഞ്ഞെടുക്കുക / തിരുത്തുക</small></span><span class="roadmap-arrow">›</span></button></li>
@@ -299,7 +299,7 @@ input[type=file]{padding:11px;background:#071d16;border:1px dashed #a68c51;color
    </ol>
   </nav>
   <details class="template-field photo-shape-group catalogue-accordion" id="templateField" open>
-   <summary><span>Choose Your Card Design <span class="ml" lang="ml">· കാർഡ് ഡിസൈൻ തിരഞ്ഞെടുക്കുക</span></span></summary>
+   <summary><span>Choose Your Card Design <span class="ml" lang="ml">· കാർഡ് ഡിസൈൻ തിരഞ്ഞെടുക്കുക</span><small class="catalogue-selected" id="templateSelectedSummary">Selected: Template 01</small></span></summary>
    <div class="catalogue-accordion-content">
    <p class="help" style="margin:0 0 12px">Choose your preferred greeting card template first. Each design keeps its own festive layout, colours and decorations.<span class="ml" lang="ml">100+ സൗജന്യ ടെംപ്ലേറ്റുകൾ — ഓരോന്നിനും തനതായ നിറക്കൂട്ട്, ആഘോഷ അലങ്കാരം, ഫോട്ടോ ഫ്രെയിം ശൈലി. എല്ലാം ഒരേ മനോഹരമായ കാർഡ് വലുപ്പത്തിൽ.</span></p>
    <div class="template-grid" id="templateGrid" aria-label="Choose from 100+ Free Christmas card templates"></div>
@@ -308,7 +308,7 @@ input[type=file]{padding:11px;background:#071d16;border:1px dashed #a68c51;color
    </div>
   </details>
   <details class="field photo-shape-field photo-shape-group catalogue-accordion" id="photoShapeField" open>
-   <summary><span>Choose Your Photo Frame <span class="ml" lang="ml">· ഫോട്ടോ ഫ്രെയിം തിരഞ്ഞെടുക്കുക</span></span></summary>
+   <summary><span>Choose Your Photo Frame <span class="ml" lang="ml">· ഫോട്ടോ ഫ്രെയിം തിരഞ്ഞെടുക്കുക</span><small class="catalogue-selected" id="photoShapeSelectedSummary">Selected: Template Default</small></span></summary>
    <div class="catalogue-accordion-content">
    <p class="help" style="margin:0 0 10px">Select one frame from the quick presets or the full collection below. Both are part of the same selection.</p>
    <div class="quick-shape-grid" id="quickShapeGrid" aria-label="8 quick photo frame presets"></div>
@@ -320,9 +320,9 @@ input[type=file]{padding:11px;background:#071d16;border:1px dashed #a68c51;color
   </details>
   <div class="field photo-first-field">
    <label for="photoInput">Add Your Photo <span class="ml" lang="ml">· നിങ്ങളുടെ ഫോട്ടോ ചേർക്കുക</span></label>
-   <p class="photo-priority-note">✦ Add your photo after choosing your greeting card design and photo frame.</p>
+   <p class="photo-priority-note">✦ Add your photo or a loved one’s photo · നിങ്ങളുടെയോ പ്രിയപ്പെട്ടവരുടെയോ ഫോട്ടോ ചേർക്കാം</p>
    <div class="photo-file-picker" id="photoFilePicker"><span class="photo-file-button">Add Photo · ഫോട്ടോ ചേർക്കുക</span><span class="photo-file-state" id="photoFileState">No file chosen</span><input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Choose your photo"></div>
-   <p class="help">Choose a clear photo to place inside your selected greeting card template. You can also create a beautiful card using your own photo — the choice is yours.<span class="ml" lang="ml">ആശംസകൾ നേരാൻ ഉദ്ദേശിക്കുന്ന വ്യക്തിയുടെ ഫോട്ടോ ചേർത്താൽ കാർഡ് കൂടുതൽ വ്യക്തിപരമാകും. അല്ലെങ്കിൽ നിങ്ങളുടെ സ്വന്തം ഫോട്ടോ ഉപയോഗിച്ചും മനോഹരമായ ആശംസാകാർഡ് തയ്യാറാക്കാം — തിരഞ്ഞെടുപ്പ് നിങ്ങളുടേത്.</span></p>
+   <p class="help">Choose a clear photo of yourself or someone you love.<span class="ml" lang="ml">നിങ്ങളുടെയോ പ്രിയപ്പെട്ടവരുടെയോ വ്യക്തമായ ഫോട്ടോ ചേർക്കാം.</span></p>
       <div class="status" id="photoStatus" aria-live="polite">No photo selected yet.</div><button class="btn btn-outline btn-small" id="retryPhotoUpload" type="button" style="display:none;margin-top:8px">Try Again</button>
   </div>
   <div class="field"><label for="recipientName">Recipient Name <span class="ml" lang="ml">· ലഭിക്കുന്നയാളുടെ പേര്</span> <span class="help-inline">(Optional · ഐച്ഛികം)</span></label><input class="input" id="recipientName" type="text" maxlength="36" autocomplete="name" placeholder="Enter recipient name"><p class="help">The name appears as “DEAR [NAME]” inside the greeting card. <span class="ml" lang="ml">പേര് നൽകിയാൽ കാർഡിൽ “DEAR [NAME]” ആയി വരും. കോമ ഉണ്ടായിരിക്കില്ല.</span></p></div>
