@@ -193,8 +193,6 @@ input[type=file]{padding:11px;background:#071d16;border:1px dashed #a68c51;color
 .photo-shape-group{border:1px solid #718b7555;border-radius:12px;background:#071d16;overflow:hidden}
 .photo-shape-group summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 13px;color:#f5e5bd;font-size:12px;font-weight:800;cursor:pointer;list-style:none}
 .photo-shape-group summary::-webkit-details-marker{display:none}
-.photo-shape-group summary:after{content:"＋";color:var(--gold);font-size:16px}
-.photo-shape-group[open] summary:after{content:"−"}
 .photo-shape-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:0 9px 10px}
 .photo-shape-choice{display:flex;align-items:center;gap:8px;min-width:0;min-height:47px;padding:7px 9px;border:1px solid #66816e77;border-radius:9px;background:#0b2a1e;color:#fff9ed;text-align:left;font-size:10px;font-weight:700;cursor:pointer}
 .photo-shape-choice[aria-pressed="true"]{border:2px solid var(--gold);padding:6px 8px;background:#17442f;box-shadow:0 0 0 2px #d9bb7022}
@@ -593,7 +591,7 @@ function ensureTemplateBatchThrough(index){
  grid?.querySelectorAll('[data-template-index]').forEach(button=>button.setAttribute('aria-pressed',Number(button.dataset.templateIndex)===selectedTemplateIndex?'true':'false'));
 }
 function renderTemplateChoices(){
- const grid=$('templateGrid');if(!grid)return;templatePageIndex=0;renderedTemplateCount=0;
+ const grid=$('templateGrid');if(!grid)return;renderedTemplateCount=0;
  if(!grid.dataset.bound){
   grid.addEventListener('click',event=>{
    const button=event.target.closest('[data-template-index]');if(!button)return;
@@ -615,7 +613,7 @@ function renderTemplateChoices(){
     requestAnimationFrame(()=>requestAnimationFrame(()=>{renderTemplateBatch();more.disabled=false;more.classList.remove('is-loading');}));
    });
    more.dataset.bound='true';
-  }}});
+  }
   grid.dataset.bound='true';
  }
  renderTemplateBatch();
@@ -959,7 +957,7 @@ function renderPhotoShapeCollections(){
    requestAnimationFrame(()=>requestAnimationFrame(()=>{renderPhotoShapeBatch();more.disabled=false;more.classList.remove('is-loading');}));
   });
   more.dataset.bound='true';
- }}});
+ }
  renderPhotoShapeBatch();
 }
 renderPhotoShapeCollections();
@@ -1401,6 +1399,7 @@ function movePreviewTemplate(direction){
  const next=(selectedTemplateIndex+direction+templates.length)%templates.length;
  const item=templates[next];
  activeTemplate=item;selectedTemplateIndex=next;
+ resetPhotoShapeForTemplate();
  Object.assign(design,{name:item.name,a:item.bg,b:item.bg2,gold:item.accent});
  $('previewTemplateName').textContent=String(next+1).padStart(2,'0')+' · '+item.name;
  $('previewConcept').textContent=item.conceptEn;
