@@ -315,15 +315,13 @@ input[type=file]{padding:11px;background:#071d16;border:1px dashed #a68c51;color
    <div class="status" id="templateStatus" aria-live="polite">Template 01 · Selected</div>
    </div>
   </details>
-  <details class="photo-shape-group quick-shape-accordion" id="quickShapeCard" open>
-    <summary><span id="quickShapeTitle">Quick Shape Presets · 8 Special Frames</span><span class="quick-shape-count">Independent selection</span></summary>
-    <div class="quick-shape-grid" id="quickShapeGrid" aria-label="Quick photo frame presets"></div>
-    <p class="help">Choose one of these 8 quick photo-frame presets. Your selected card template and its decorations remain unchanged.</p>
-   </details>
   <details class="field photo-shape-field photo-shape-group catalogue-accordion" id="photoShapeField" open>
-   <summary><span>Choose Your Photo Shape <span class="ml" lang="ml">· ഫോട്ടോ ഫ്രെയിം തിരഞ്ഞെടുക്കുക</span></span></summary>
+   <summary><span>Choose Your Photo Frame <span class="ml" lang="ml">· ഫോട്ടോ ഫ്രെയിം തിരഞ്ഞെടുക്കുക</span></span></summary>
    <div class="catalogue-accordion-content">
-   <div class="photo-shape-collections" id="photoShapeCollections" aria-label="Photo frame variations and 100 photo shapes"></div>
+   <p class="help" style="margin:0 0 10px">Select one frame from the quick presets or the full collection below. Both are part of the same selection.</p>
+   <div class="quick-shape-grid" id="quickShapeGrid" aria-label="8 quick photo frame presets"></div>
+   <p class="help">8 Quick Presets</p>
+   <div class="photo-shape-collections" id="photoShapeCollections" aria-label="100 additional photo frame shapes"></div>
    <div class="status" id="photoShapeStatus" aria-live="polite">Template Default · Selected</div>
    <button class="template-load-more photo-shape-load-more" id="photoShapeLoadMore" type="button">Load More Shapes · 10 / 100</button>
    </div>
@@ -779,19 +777,16 @@ function getPhotoCanvas(width=1200,height=1200){
  const c=out.getContext('2d');c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
  c.fillStyle=activeTemplate?.panel||'#f7f1e5';c.fillRect(0,0,out.width,out.height);
  if(loaded&&photo.complete&&photo.naturalWidth){
-  // Sample only the uploaded photo's edge colours; never enlarge or extract the
-  // whole photo as a background. This colour fill sits behind the complete,
-  // proportionally fitted photo so no part of the visitor's crop is cut off.
-  try{
-   const sample=document.createElement('canvas');sample.width=48;sample.height=48;
-   const sc=sample.getContext('2d',{willReadFrequently:true});sc.drawImage(photo,0,0,48,48);
-   const pixels=sc.getImageData(0,0,48,48).data;let rr=0,gg=0,bb=0,n=0;
-   for(let y=0;y<48;y++)for(let x=0;x<48;x++){
-    if(x<3||x>=45||y<3||y>=45){const k=(y*48+x)*4;rr+=pixels[k];gg+=pixels[k+1];bb+=pixels[k+2];n++;}
-   }
-   c.fillStyle='rgb('+Math.round(rr/n)+','+Math.round(gg/n)+','+Math.round(bb/n)+')';
-   c.fillRect(0,0,out.width,out.height);
-  }catch(_){c.fillStyle=activeTemplate?.panel||'#f7f1e5';c.fillRect(0,0,out.width,out.height)}
+  // Free browser-only background extension using the visitor's own cropped photo.
+  // A blurred cover copy fills unused frame area; the full original crop is
+  // drawn sharply on top, contained proportionally without cutting face/body.
+  const coverScale=Math.max(out.width/photo.naturalWidth,out.height/photo.naturalHeight);
+  const coverW=photo.naturalWidth*coverScale,coverH=photo.naturalHeight*coverScale;
+  const coverX=(out.width-coverW)/2,coverY=(out.height-coverH)/2;
+  c.save();
+  try{c.filter='blur(24px)';c.drawImage(photo,coverX-30,coverY-30,coverW+60,coverH+60);}
+  catch(_){c.filter='none';c.drawImage(photo,coverX,coverY,coverW,coverH);}
+  c.restore();
   const scale=Math.min(out.width/photo.naturalWidth,out.height/photo.naturalHeight);
   const dw=photo.naturalWidth*scale,dh=photo.naturalHeight*scale,dx=(out.width-dw)/2,dy=(out.height-dh)/2;
   c.drawImage(photo,dx,dy,dw,dh);
