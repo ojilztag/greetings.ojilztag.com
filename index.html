@@ -286,6 +286,8 @@ input[type=file]{padding:11px;background:#071d16;border:1px dashed #a68c51;color
   <div class="card-wrap"><canvas id="card" width="1200" height="1600"></canvas></div>
   <div style="text-align:center"><span class="card-tag">✦ PREMIUM HIGH-RESOLUTION PORTRAIT GREETING ✦</span></div>
   <div class="actions">
+   <button class="btn btn-outline" id="mainPrevious" type="button">← Previous</button>
+   <button class="btn btn-outline" id="mainNext" type="button">Next →</button>
    <button class="btn btn-green wide" id="share" type="button" disabled>↗ Share Greeting</button>
   </div>
   <p class="help" role="note" style="margin-top:10px;color:#ffdf9a;text-align:center">⚠️ Please ensure a stable Wi-Fi or mobile data connection before continuing. · തുടരുന്നതിന് മുമ്പ് നല്ല നെറ്റ്‌വർക്ക് ഉറപ്പാക്കുക.</p>
@@ -362,7 +364,6 @@ input[type=file]{padding:11px;background:#071d16;border:1px dashed #a68c51;color
   <div class="modal-actions"><button class="btn btn-outline" id="cancelCrop" type="button">Cancel</button><button class="btn btn-gold" id="applyCrop" type="button">Set This Photo</button></div>
  </div>
 </div>
-<div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle"><div class="modal-box"><h2 id="previewModalTitle">Greeting Card Preview</h2><img class="full-image" id="bigCard" alt="Full-size Christmas greeting card"><div class="modal-actions"><button class="btn btn-outline" id="previewPrevious" type="button">← Previous</button><button class="btn btn-outline" id="previewNext" type="button">Next →</button></div><button class="btn btn-outline" id="closePreview" type="button">Close ✕</button></div></div>
 <script>
 const $=id=>document.getElementById(id),canvas=$('card'),ctx=canvas.getContext('2d');
 let greetingRenderReady=false,greetingGenerationBusy=false;function updateGreetingActions(){const b=$('share');if(b){const disabled=!greetingRenderReady||greetingGenerationBusy;b.disabled=disabled;b.setAttribute('aria-disabled',String(disabled));b.classList.toggle('is-generating',greetingGenerationBusy);b.textContent=greetingGenerationBusy?'Generating…':'↗ Share Greeting'}}function finishInitialLoad(){greetingRenderReady=true;updateGreetingActions();if(!$('mainStatus').textContent)$('mainStatus').textContent='✓ Greeting card is ready. You can now share the link.'}
@@ -1405,12 +1406,6 @@ $('share').onclick=async()=>{
   }
  }
 }
-function syncFullCardPreview(){
- const modal=$('previewModal'),image=$('bigCard');
- if(!modal||!image)return;
- try{image.src=canvas.toDataURL('image/png');}catch(error){setStatus('mainStatus','Preview could not be opened. Please try again.');return;}
- modal.classList.add('open');
-}
 function movePreviewTemplate(direction){
  const next=(selectedTemplateIndex+direction+templates.length)%templates.length;
  const item=templates[next];
@@ -1422,14 +1417,10 @@ function movePreviewTemplate(direction){
  $('templateStatus').textContent='Template '+String(next+1).padStart(2,'0')+' · '+item.name+' selected';
  ensureTemplateBatchThrough(next);
  $('templateGrid')?.querySelectorAll('[data-template-index]').forEach(button=>button.setAttribute('aria-pressed',Number(button.dataset.templateIndex)===next?'true':'false'));
- drawCard();greetingCreatedTracked=false;syncFullCardPreview();
+ drawCard();greetingCreatedTracked=false;
 }
-$('card').addEventListener('click',syncFullCardPreview);
-$('closePreview').onclick=()=>$('previewModal').classList.remove('open');
-$('previewPrevious').onclick=()=>movePreviewTemplate(-1);
-$('previewNext').onclick=()=>movePreviewTemplate(1);
-$('previewModal').addEventListener('click',event=>{if(event.target===$('previewModal'))$('previewModal').classList.remove('open');});
-document.addEventListener('keydown',event=>{if(event.key==='Escape')$('previewModal').classList.remove('open');});
+$('mainPrevious').onclick=()=>movePreviewTemplate(-1);
+$('mainNext').onclick=()=>movePreviewTemplate(1);
 
 // Background music and all related playback controls have been removed.
 const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
