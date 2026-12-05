@@ -293,7 +293,7 @@ input[type=file]{padding:11px;background:#071d16;border:1px dashed #a68c51;color
    <button class="btn btn-green wide" id="share" type="button" disabled>↗ Share This Greeting</button>
   </div>
   <div class="try-another-wrap">
-   <button class="btn btn-outline wide" id="tryAnotherTemplateShape" type="button">✦ Try Another Shape</button>
+   <button class="btn btn-outline wide" id="tryAnotherTemplateShape" type="button">✦ Try Another Template or Shape</button>
   </div>
   <p class="help" role="note" style="margin-top:10px;color:#ffdf9a;text-align:center">⚠️ Please ensure a stable Wi-Fi or mobile data connection before continuing. · തുടരുന്നതിന് മുമ്പ് നല്ല നെറ്റ്‌വർക്ക് ഉറപ്പാക്കുക.</p>
   <p class="share-note">Share the greeting-card link with friends and family using WhatsApp or your preferred app.</p>
@@ -1427,9 +1427,11 @@ function movePreviewTemplate(direction){
 $('mainPrevious').onclick=()=>movePreviewTemplate(-1);
 $('mainNext').onclick=()=>movePreviewTemplate(1);
 $('tryAnotherTemplateShape').onclick=()=>{
- const shapeField=$('photoShapeField');
+ const templateField=$('templateField'),shapeField=$('photoShapeField');
+ if(templateField)templateField.open=true;
  if(shapeField)shapeField.open=true;
- if(shapeField)shapeField.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+ const target=templateField||shapeField;
+ if(target)target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
 };
 
 // Background music and all related playback controls have been removed.
