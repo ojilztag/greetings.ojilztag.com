@@ -1145,26 +1145,27 @@ function tracePhotoShape(c,p,expand=0){
 }
 function drawPhotoFrame(t){
  const c=ctx,p=photoSpec(t),has=loaded&&photo.complete&&photo.naturalWidth;
- // Hard isolation: the complete photo/frame/shadow rendering is clipped to its
- // dedicated row. Nothing drawn here can enter the title or message/footer zones.
- c.save();c.beginPath();c.rect(72,390,1056,625);c.clip();
+ // Scale the entire photo-frame composition as one unit relative to the 1200×1600
+ // greeting card. This keeps single, dual and overlapping frames proportional,
+ // centred together, and prevents their borders from being clipped independently.
+ // The title, message, footer and outer greeting-card dimensions are not scaled.
+ const PHOTO_COMPOSITION_SCALE=1.10;
+ const PHOTO_COMPOSITION_CENTER={x:600,y:700};
+ c.save();
+ c.beginPath();c.rect(72,358,1056,677);c.clip();
+ c.translate(PHOTO_COMPOSITION_CENTER.x,PHOTO_COMPOSITION_CENTER.y);
+ c.scale(PHOTO_COMPOSITION_SCALE,PHOTO_COMPOSITION_SCALE);
+ c.translate(-PHOTO_COMPOSITION_CENTER.x,-PHOTO_COMPOSITION_CENTER.y);
  function drawOne(spec,accentScale=1){
-  // Scale the complete photo-card assembly by 10% around its centre:
-  // photo mask, decorative frame/border, shadow and strokes all grow together.
-  // The template artwork, title, message and footer remain untouched.
-  const photoAreaScale=1.10;
-  const centreX=spec.x+spec.w/2,centreY=spec.y+spec.h/2;
-  c.save();
-  c.translate(centreX,centreY);c.scale(photoAreaScale,photoAreaScale);c.translate(-centreX,-centreY);
-  c.beginPath();c.rect(spec.x-30,spec.y-30,spec.w+60,spec.h+60);c.clip();
   const frame={...spec,x:spec.x-22,y:spec.y-22,w:spec.w+44,h:spec.h+44};
-  c.save();c.shadowColor='#00000099';c.shadowBlur=24;c.shadowOffsetY=9;c.fillStyle=t.panel;tracePhotoShape(c,frame,0);c.fill();c.restore();
+  // Keep the complete outer border and shadow visible; no per-frame clipping.
+  c.save();c.shadowColor='#00000088';c.shadowBlur=18;c.shadowOffsetY=6;c.fillStyle=t.panel;tracePhotoShape(c,frame,0);c.fill();c.restore();
   c.save();c.lineJoin='round';c.lineWidth=15*accentScale;c.strokeStyle=t.accent;tracePhotoShape(c,frame,0);c.stroke();
   c.lineWidth=4;c.strokeStyle=t.accent2;tracePhotoShape(c,{...frame,x:frame.x+10,y:frame.y+10,w:frame.w-20,h:frame.h-20},0);c.stroke();c.restore();
   c.save();tracePhotoShape(c,spec);c.clip();
   if(has){const fitted=getPhotoCanvas(spec.w,spec.h);c.drawImage(fitted,spec.x,spec.y,spec.w,spec.h)}
   else{c.fillStyle=t.panel;c.fillRect(spec.x,spec.y,spec.w,spec.h);star(c,spec.x+spec.w/2,spec.y+spec.h/2-24,38,t.accent,4);c.fillStyle=t.ink;c.textAlign='center';c.textBaseline='middle';c.font='700 29px "DM Sans",Arial';c.fillText('YOUR PHOTO',spec.x+spec.w/2,spec.y+spec.h/2+42)}
-  c.restore();c.restore();
+  c.restore();
  }
  if(p.doubleCircle){drawOne(p,1);drawOne(p.secondary,.82);}
  else if(p.dual){
