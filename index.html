@@ -52,9 +52,6 @@ button,input,select,textarea{font:inherit}button{touch-action:manipulation}
 .site{position:relative;z-index:2;transition:opacity .35s ease}.template-concept{display:block;margin-top:4px;color:#f0d9a0;font-family:"Noto Sans Malayalam",sans-serif;font-size:10px;line-height:1.65;overflow-wrap:anywhere}.template-choice>*{min-width:0}.template-choice .template-copy{flex:1;min-width:0;overflow-wrap:anywhere}.preview-concept{margin:7px auto 0!important;max-width:460px;color:#f0d9a0!important;font-family:"DM Sans",Arial,sans-serif!important;font-size:14px!important;font-weight:500!important;line-height:1.55!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.top{padding:20px 18px 16px;text-align:center}.brand-logo{display:none}.brand-logo-image{display:none}.site-logo{display:block;width:min(260px,66vw);max-height:124px;object-fit:contain;margin:0 auto 12px;filter:drop-shadow(0 5px 12px #0003)}
 .eyebrow{font-size:10px;letter-spacing:3.5px;font-weight:800;color:var(--gold)}.hero{font:700 clamp(42px,8vw,72px)/1.04 "Playfair Display",Georgia,serif;margin:13px 0 10px;color:var(--gold2);background:linear-gradient(90deg,#fff7dc,#e9c879,#fff,#dcb35c);background-size:220%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shine 12s linear infinite}
 .intro{max-width:680px;margin:auto;color:#e0e9e1;font-size:14px;line-height:1.9}.intro .ml{display:block;margin-top:5px;color:#f1dca6;font-family:"DM Sans",sans-serif}
-.music{margin-top:17px;border:1px solid #d8bd7a99;border-radius:30px;padding:10px 17px;background:#ffffff0a;color:var(--gold2);font-weight:700;font-size:12px;cursor:pointer}
-.music-panel{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:14px}
-.music-panel .music{margin-top:0}
 /* Shared responsive rhythm: one scale and spacing system for every frame. */
 :root{--layout-max:1120px;--layout-gutter:clamp(12px,2.2vw,24px);--panel-pad:clamp(15px,2vw,22px);--panel-radius:20px;--frame-ratio:3/4;--frame-max:560px;--frame-border:clamp(6px,1vw,12px);--frame-inset:2.25%}
 .shell{width:min(var(--layout-max),calc(100% - 2*var(--layout-gutter)));margin:8px auto 36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px);align-items:start}
@@ -188,8 +185,6 @@ input[type=file]{padding:11px;background:#071d16;border:1px dashed #a68c51;color
 .catalogue-accordion{display:block;overflow:hidden}
 .catalogue-accordion>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:12px 14px;color:#f5e5bd;font-size:13px;font-weight:800;cursor:pointer;list-style:none}
 .catalogue-accordion>summary::-webkit-details-marker{display:none}
-.catalogue-accordion>summary:after{content:"＋";flex:none;color:var(--gold);font-size:17px}
-.catalogue-accordion[open]>summary:after{content:"−"}
 .catalogue-accordion-content{padding:0 14px 14px}
 .template-field.catalogue-accordion{margin:18px 0 22px;border:1px solid #d9bd7955;border-radius:15px;background:linear-gradient(145deg,#ffffff0a,#ffffff03)}
 .template-field.catalogue-accordion .catalogue-accordion-content{padding-top:0}
@@ -275,9 +270,7 @@ input[type=file]{padding:11px;background:#071d16;border:1px dashed #a68c51;color
  <div class="eyebrow">LOVE · PEACE · HOPE</div>
  <h1 class="hero" id="heroHeading">Merry Christmas &amp; Happy New Year</h1>
  <p class="intro" id="heroIntro">Create a beautiful, personalised Christmas &amp; New Year greeting card for free. Choose from 100+ free templates, add your favourite photo, write a heartfelt message and personalise it with your signature. Preview instantly, then share the greeting-card website link with your loved ones.</p>
- <div class="music-panel">
- <button class="music" id="musicBtn" type="button"><span id="musicIcon" aria-hidden="true">♪</span> <span id="musicLabel">Play Christmas Bells</span></button>
-</div>
+ 
 </header>
 <main class="shell">
  <section class="section preview-section">
@@ -312,11 +305,7 @@ input[type=file]{padding:11px;background:#071d16;border:1px dashed #a68c51;color
    <div class="catalogue-accordion-content">
    <p class="help" style="margin:0 0 12px">Choose your preferred greeting card template first. Each design keeps its own festive layout, colours and decorations.<span class="ml" lang="ml">100+ സൗജന്യ ടെംപ്ലേറ്റുകൾ — ഓരോന്നിനും തനതായ നിറക്കൂട്ട്, ആഘോഷ അലങ്കാരം, ഫോട്ടോ ഫ്രെയിം ശൈലി. എല്ലാം ഒരേ മനോഹരമായ കാർഡ് വലുപ്പത്തിൽ.</span></p>
    <div class="template-grid" id="templateGrid" aria-label="Choose from 100+ Free Christmas card templates"></div>
-   <div class="catalogue-pagination" id="templatePagination">
-    <button class="catalogue-page-btn" id="templatePrevious" type="button" disabled>Previous 10</button>
-    <span class="catalogue-page-label" id="templatePageLabel">1–10 / 100</span>
-    <button class="catalogue-page-btn" id="templateNext" type="button">Next 10</button>
-   </div>
+   <button class="template-load-more" id="templateLoadMore" type="button">Load More Designs · 10 / 100</button>
    <div class="status" id="templateStatus" aria-live="polite">Template 01 · Selected</div>
    </div>
   </details>
@@ -327,11 +316,7 @@ input[type=file]{padding:11px;background:#071d16;border:1px dashed #a68c51;color
    <div class="quick-shape-grid" id="quickShapeGrid" aria-label="8 quick photo frame presets"></div>
    <p class="help">8 Quick Presets</p>
    <div class="photo-shape-collections" id="photoShapeCollections" aria-label="100 additional photo frame shapes"></div>
-   <div class="catalogue-pagination" id="photoShapePagination">
-    <button class="catalogue-page-btn" id="photoShapePrevious" type="button" disabled>Previous 10</button>
-    <span class="catalogue-page-label" id="photoShapePageLabel">1–10 / 100</span>
-    <button class="catalogue-page-btn" id="photoShapeNext" type="button">Next 10</button>
-   </div>
+   <button class="template-load-more photo-shape-load-more" id="photoShapeLoadMore" type="button">Load More Shapes · 10 / 100</button>
    <div class="status" id="photoShapeStatus" aria-live="polite">Template Default · Selected</div>
    </div>
   </details>
@@ -575,9 +560,8 @@ let activeTemplate=templates[0];
 let selectedTemplateIndex=0;
 const design={name:activeTemplate.name,a:activeTemplate.bg,b:activeTemplate.bg2,gold:activeTemplate.accent};
 
-// Show exactly ten shuffled templates at a time; navigation replaces the current page.
+// Reveal templates progressively in batches of ten. Existing selections stay selected.
 const TEMPLATE_BATCH_SIZE=10;
-let templatePageIndex=0;
 let renderedTemplateCount=0;
 function templateChoiceMarkup(t,index){return `
   <button class="template-choice" type="button" data-template-index="${index}" aria-pressed="${index===selectedTemplateIndex?'true':'false'}" aria-label="Choose ${String(index+1).padStart(2,'0')} ${t.name}">
@@ -595,18 +579,16 @@ function templateChoiceMarkup(t,index){return `
   </button>`;}
 function renderTemplateBatch(){
  const grid=$('templateGrid');if(!grid)return;
- const start=templatePageIndex*TEMPLATE_BATCH_SIZE,end=Math.min(start+TEMPLATE_BATCH_SIZE,templates.length);
- const fragment=document.createDocumentFragment();grid.innerHTML='';
- for(let index=start;index<end;index++){const holder=document.createElement('div');holder.innerHTML=templateChoiceMarkup(templates[index],index).trim();fragment.appendChild(holder.firstElementChild);}
+ const end=Math.min(renderedTemplateCount+TEMPLATE_BATCH_SIZE,templates.length);
+ const fragment=document.createDocumentFragment();
+ for(let index=renderedTemplateCount;index<end;index++){const holder=document.createElement('div');holder.innerHTML=templateChoiceMarkup(templates[index],index).trim();fragment.appendChild(holder.firstElementChild);}
  grid.appendChild(fragment);renderedTemplateCount=end;applyPhotoShapeGlyphs(grid);
- const previous=$('templatePrevious'),next=$('templateNext'),label=$('templatePageLabel');
- if(previous)previous.disabled=templatePageIndex===0;
- if(next)next.disabled=end>=templates.length;
- if(label)label.textContent=(start+1)+'–'+end+' / '+templates.length;
+ const more=$('templateLoadMore');
+ if(more){more.hidden=renderedTemplateCount>=templates.length;more.disabled=renderedTemplateCount>=templates.length;more.textContent=renderedTemplateCount>=templates.length?'All '+templates.length+' designs loaded':`Load More Designs · ${renderedTemplateCount} / ${templates.length}`;}
 }
 function ensureTemplateBatchThrough(index){
  const target=Math.max(0,Math.min(templates.length-1,Number(index)||0));
- templatePageIndex=Math.floor(target/TEMPLATE_BATCH_SIZE);renderTemplateBatch();
+ while(renderedTemplateCount<=target&&renderedTemplateCount<templates.length)renderTemplateBatch();
  const grid=$('templateGrid');
  grid?.querySelectorAll('[data-template-index]').forEach(button=>button.setAttribute('aria-pressed',Number(button.dataset.templateIndex)===selectedTemplateIndex?'true':'false'));
 }
@@ -617,14 +599,23 @@ function renderTemplateChoices(){
    const button=event.target.closest('[data-template-index]');if(!button)return;
    const index=Number(button.dataset.templateIndex);if(!Number.isInteger(index)||!templates[index])return;
    activeTemplate=templates[index];selectedTemplateIndex=index;
+   // A new template restores its own photo-frame concept and coordinated palette.
+   resetPhotoShapeForTemplate();
    Object.assign(design,{name:activeTemplate.name,a:activeTemplate.bg,b:activeTemplate.bg2,gold:activeTemplate.accent});
    grid.querySelectorAll('[data-template-index]').forEach(item=>item.setAttribute('aria-pressed',Number(item.dataset.templateIndex)===index?'true':'false'));
    setStatus('templateStatus',`Template ${String(index+1).padStart(2,'0')} · ${activeTemplate.name} selected`);
    $('previewTemplateName').textContent=String(index+1).padStart(2,'0')+' · '+activeTemplate.name;
    $('previewConcept').textContent=activeTemplate.conceptEn;drawCard();returnToGreetingCardPreview();greetingCreatedTracked=false;
   });
-  $('templatePrevious')?.addEventListener('click',()=>{if(templatePageIndex>0){templatePageIndex--;renderTemplateBatch();}});
-  $('templateNext')?.addEventListener('click',()=>{if((templatePageIndex+1)*TEMPLATE_BATCH_SIZE<templates.length){templatePageIndex++;renderTemplateBatch();}});
+  const more=$('templateLoadMore');
+  if(more&&!more.dataset.bound){
+   more.addEventListener('click',()=>{
+    if(more.disabled||more.hidden)return;
+    more.disabled=true;more.classList.add('is-loading');more.textContent='Loading designs…';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{renderTemplateBatch();more.disabled=false;more.classList.remove('is-loading');}));
+   });
+   more.dataset.bound='true';
+  }}});
   grid.dataset.bound='true';
  }
  renderTemplateBatch();
@@ -902,7 +893,6 @@ function resetPhotoShapeForTemplate(){
  updatePhotoShapeSelection();
 }
 const PHOTO_SHAPE_BATCH_SIZE=10;
-let photoShapePageIndex=0;
 let renderedPhotoShapeCount=0;
 function photoShapeChoiceMarkup(i){
  const button=document.createElement('button');button.type='button';button.className='photo-shape-choice';button.dataset.photoShapeIndex=String(i);
@@ -912,14 +902,12 @@ function photoShapeChoiceMarkup(i){
 }
 function renderPhotoShapeBatch(){
  const root=$('photoShapeCollections');if(!root)return;
- const start=photoShapePageIndex*PHOTO_SHAPE_BATCH_SIZE,end=Math.min(start+PHOTO_SHAPE_BATCH_SIZE,PHOTO_FRAME_NAMES.length);
- const fragment=document.createDocumentFragment();root.innerHTML='';
- for(let i=start;i<end;i++)fragment.appendChild(photoShapeChoiceMarkup(i));
+ const end=Math.min(renderedPhotoShapeCount+PHOTO_SHAPE_BATCH_SIZE,PHOTO_FRAME_NAMES.length);
+ const fragment=document.createDocumentFragment();
+ for(let i=renderedPhotoShapeCount;i<end;i++)fragment.appendChild(photoShapeChoiceMarkup(i));
  root.appendChild(fragment);renderedPhotoShapeCount=end;applyPhotoShapeGlyphs(root);updatePhotoShapeSelection();
- const previous=$('photoShapePrevious'),next=$('photoShapeNext'),label=$('photoShapePageLabel');
- if(previous)previous.disabled=photoShapePageIndex===0;
- if(next)next.disabled=end>=PHOTO_FRAME_NAMES.length;
- if(label)label.textContent=(start+1)+'–'+end+' / '+PHOTO_FRAME_NAMES.length;
+ const more=$('photoShapeLoadMore');
+ if(more){more.hidden=renderedPhotoShapeCount>=PHOTO_FRAME_NAMES.length;more.disabled=renderedPhotoShapeCount>=PHOTO_FRAME_NAMES.length;more.textContent=renderedPhotoShapeCount>=PHOTO_FRAME_NAMES.length?'All '+PHOTO_FRAME_NAMES.length+' shapes loaded':`Load More Shapes · ${renderedPhotoShapeCount} / ${PHOTO_FRAME_NAMES.length}`;}
 }
 // Roadmap shortcuts: each compact step scrolls to its matching editor control.
 document.querySelector('.creation-roadmap')?.addEventListener('click',async event=>{
@@ -950,39 +938,7 @@ function returnToGreetingCardPreview(){
   if(section){section.classList.remove('preview-returned');void section.offsetWidth;section.classList.add('preview-returned');}
  }));
 }
-function resetTemplateListToFirstBatch(){
- const grid=$('templateGrid');if(!grid)return;
- templatePageIndex=0;grid.innerHTML='';renderedTemplateCount=0;renderTemplateBatch();
-}
-function resetPhotoShapeListToFirstBatch(){
- const root=$('photoShapeCollections');if(!root)return;
- photoShapePageIndex=0;root.innerHTML='';renderedPhotoShapeCount=0;renderPhotoShapeBatch();
-}
-// Switching editor sections starts the other catalogue at its first batch.
-// Preview open/close does not call these functions, so returning from preview
-// preserves the exact number of loaded items in the active catalogue.
-function bindIndependentCatalogueNavigation(){
- const templateField=$('templateField'),shapeField=$('photoShapeField');
- if(templateField&&!templateField.dataset.catalogueNavigationBound){
-  templateField.addEventListener('click',event=>{
-   if(!event.target.closest('[data-template-index]'))return;
-   if(shapeField)shapeField.open=false;
-   templateField.open=true;
-   resetPhotoShapeListToFirstBatch();
-  });
-  templateField.dataset.catalogueNavigationBound='true';
- }
- if(shapeField&&!shapeField.dataset.catalogueNavigationBound){
-  shapeField.addEventListener('click',event=>{
-   if(!event.target.closest('[data-photo-shape-index]'))return;
-   if(templateField)templateField.open=false;
-   shapeField.open=true;
-   resetTemplateListToFirstBatch();
-  });
-  shapeField.dataset.catalogueNavigationBound='true';
- }
-}
-bindIndependentCatalogueNavigation();
+// Template and photo-shape catalogues stay independent; selecting either never closes the other.
 function renderPhotoShapeCollections(){
  const root=$('photoShapeCollections');if(!root||root.dataset.bound)return;
  root.dataset.bound='true';
@@ -995,8 +951,15 @@ function renderPhotoShapeCollections(){
   updatePhotoShapeSelection();drawCard();greetingCreatedTracked=false;
   returnToGreetingCardPreview();
  });
- $('photoShapePrevious')?.addEventListener('click',()=>{if(photoShapePageIndex>0){photoShapePageIndex--;renderPhotoShapeBatch();}});
- $('photoShapeNext')?.addEventListener('click',()=>{if((photoShapePageIndex+1)*PHOTO_SHAPE_BATCH_SIZE<PHOTO_FRAME_NAMES.length){photoShapePageIndex++;renderPhotoShapeBatch();}});
+ const more=$('photoShapeLoadMore');
+ if(more&&!more.dataset.bound){
+  more.addEventListener('click',()=>{
+   if(more.disabled||more.hidden)return;
+   more.disabled=true;more.classList.add('is-loading');more.textContent='Loading shapes…';
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{renderPhotoShapeBatch();more.disabled=false;more.classList.remove('is-loading');}));
+  });
+  more.dataset.bound='true';
+ }}});
  renderPhotoShapeBatch();
 }
 renderPhotoShapeCollections();
@@ -1453,116 +1416,7 @@ $('previewNext').onclick=()=>movePreviewTemplate(1);
 $('previewModal').addEventListener('click',event=>{if(event.target===$('previewModal'))$('previewModal').classList.remove('open');});
 document.addEventListener('keydown',event=>{if(event.key==='Escape')$('previewModal').classList.remove('open');});
 
-// Background music file: upload it to /christmas-background.mp3 in this repository.
-const backgroundMusic = new Audio();
-backgroundMusic.preload = 'none';
-let musicSourceAssigned = false;
-function prepareBackgroundMusic(){
- if(!musicSourceAssigned){
-  backgroundMusic.src=new URL('christmas-background.mp3',document.baseURI).href;
-  musicSourceAssigned=true;
-  backgroundMusic.load();
- }
-}
-// Background music stays at a quiet, fixed 3% volume.
-// Keep the existing short 16-second playback limit; no mute-choice popup is shown.
-const MUSIC_VOLUME = 0.03;
-const MUSIC_MAX_SECONDS = 16;
-backgroundMusic.loop = false;
-backgroundMusic.preload = 'auto';
-backgroundMusic.volume = MUSIC_VOLUME;
-backgroundMusic.addEventListener('timeupdate',()=>{
- if(backgroundMusic.currentTime>=MUSIC_MAX_SECONDS){
-  backgroundMusic.pause();
-  try{backgroundMusic.currentTime=0;}catch(_){}
-  updateMusicLabel();
- }
-});
-backgroundMusic.addEventListener('error',()=>{
- $('musicLabel').textContent='Music unavailable';
- setStatus('mainStatus','Christmas music could not load. Please check your connection and try Play Christmas Bells again.');
-});
-window.__backgroundMusic = backgroundMusic;
-function updateMusicLabel(){
- $('musicLabel').textContent = backgroundMusic.muted ? 'Unmute Music' : (backgroundMusic.paused ? 'Play Music' : 'Mute Music');
- const icon=$('musicIcon');
- if(icon)icon.textContent=backgroundMusic.paused?'♪':(backgroundMusic.muted?'🔇':'♫');
-}
-async function startBackgroundMusic(){
- try{
-  prepareBackgroundMusic();
-  backgroundMusic.volume = MUSIC_VOLUME;
-  backgroundMusic.muted = false;
-  await backgroundMusic.play();
-  updateMusicLabel();
- }catch(error){
-  $('musicLabel').textContent = 'Tap to Play Music';
-  setStatus('mainStatus','Music could not start. Please check that christmas-background.mp3 has been uploaded.');
- }
-}
-function toggleMusic(){
- if(backgroundMusic.paused){startBackgroundMusic();return}
- backgroundMusic.muted = !backgroundMusic.muted;
- updateMusicLabel();
-}
-// Start audio on the first real user gesture. Keep the listeners active until
-// playback is confirmed: mobile browsers can reject the first play() attempt.
-let skipMusicButtonClickOnce = false;
-let firstMusicGestureHandled = false;
-function removeFirstMusicGestureListeners(){
- document.removeEventListener('pointerdown',startMusicAfterFirstInteraction,true);
- document.removeEventListener('touchstart',startMusicAfterFirstInteraction,true);
- document.removeEventListener('click',startMusicAfterFirstInteraction,true);
- document.removeEventListener('keydown',startMusicAfterFirstInteraction,true);
-}
-function startMusicAfterFirstInteraction(event){
- if(firstMusicGestureHandled)return;
- firstMusicGestureHandled = true;
- if(event && event.target && event.target.closest && event.target.closest('#musicBtn')) skipMusicButtonClickOnce = true;
- prepareBackgroundMusic();
- backgroundMusic.volume = MUSIC_VOLUME;
- backgroundMusic.muted = false;
- const playRequest = backgroundMusic.play();
- if(playRequest && typeof playRequest.then === 'function'){
-  playRequest.then(()=>{
-   if(!backgroundMusic.paused){
-    removeFirstMusicGestureListeners();
-    updateMusicLabel();
-    setStatus('mainStatus','♫ Christmas music is playing.');
-   }else{
-    firstMusicGestureHandled = false;
-   }
-  }).catch(()=>{
-   firstMusicGestureHandled = false;
-   $('musicLabel').textContent = 'Tap to Play Music';
-   setStatus('mainStatus','Music did not start. Tap the screen once more or use Play Christmas Bells.');
-  });
- }else{
-  if(!backgroundMusic.paused){
-   removeFirstMusicGestureListeners();
-   updateMusicLabel();
-  }else{
-   firstMusicGestureHandled = false;
-  }
- }
-}
-document.addEventListener('pointerdown',startMusicAfterFirstInteraction,true);
-document.addEventListener('touchstart',startMusicAfterFirstInteraction,true);
-document.addEventListener('click',startMusicAfterFirstInteraction,true);
-document.addEventListener('keydown',startMusicAfterFirstInteraction,true);
-$('musicBtn').onclick=()=>{
- if(skipMusicButtonClickOnce){skipMusicButtonClickOnce=false;return;}
- toggleMusic();
-};
-$('musicLabel').textContent='Tap to Play Music';
-function stopBackgroundMusic(){
- if(!backgroundMusic.paused){backgroundMusic.pause();}
- updateMusicLabel();
-}
-// Never keep audio playing when the visitor leaves or backgrounds the browser.
-// Playback does not resume automatically on return; a fresh user gesture is required.
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')stopBackgroundMusic();});
-window.addEventListener('pagehide',stopBackgroundMusic);
+// Background music and all related playback controls have been removed.
 const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!reduceMotion){for(let i=0;i<18;i++){const f=document.createElement('span');f.className='flake';f.textContent=i%5?'❄':'✦';f.style.left=Math.random()*100+'%';f.style.animationDuration=(14+Math.random()*14)+'s';f.style.animationDelay=(-Math.random()*20)+'s';f.style.fontSize=(8+Math.random()*12)+'px';$('snow').append(f)}}
 trackEvent('page_view');
