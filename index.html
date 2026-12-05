@@ -368,7 +368,7 @@ input[type=file]{padding:11px;background:#071d16;border:1px dashed #a68c51;color
 </div>
 <script>
 const $=id=>document.getElementById(id),canvas=$('card'),ctx=canvas.getContext('2d');
-let greetingRenderReady=false,greetingGenerationBusy=false;function updateGreetingActions(){const b=$('share');if(b){const disabled=!greetingRenderReady||greetingGenerationBusy;b.disabled=disabled;b.setAttribute('aria-disabled',String(disabled));b.classList.toggle('is-generating',greetingGenerationBusy);b.textContent=greetingGenerationBusy?'Generating…':'↗ Share This Greeting'}}function finishInitialLoad(){greetingRenderReady=true;updateGreetingActions();if(!$('mainStatus').textContent)$('mainStatus').textContent='✓ Greeting card is ready. You can now share the link.'}
+let greetingRenderReady=false,greetingGenerationBusy=false;function updateGreetingActions(){const b=$('share');if(b){const disabled=!greetingRenderReady||greetingGenerationBusy;b.disabled=disabled;b.setAttribute('aria-disabled',String(disabled));b.classList.toggle('is-generating',greetingGenerationBusy);b.textContent=greetingGenerationBusy?'Generating…':'↗ Share This Greeting'}}function finishInitialLoad(){greetingRenderReady=true;updateGreetingActions();if(!$('mainStatus').textContent)$('mainStatus').textContent='✓ Greeting card is ready.'}
 const DRIVE_WEB_APP_URL='https://script.google.com/macros/s/AKfycbzMdX157gTkgodjAi8wadMjmkgjCbRb9iuZlHNtsx604c0ZnPNEFVKaayKYbPTRRSBI/exec';
 function safeStorage(name){try{return window[name]}catch(e){return null}}
 function analyticsId(storage,key,prefix){try{if(!storage)throw new Error('Storage unavailable');let v=storage.getItem(key);if(!v){v=prefix+'-'+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));storage.setItem(key,v)}return v}catch(e){return prefix+'-temporary-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)}}
@@ -776,7 +776,7 @@ $('applyCrop').onclick=()=>{
   setStatus('photoStatus','Generating…');
   try{await uploadOriginalPhotoToDrive();$('retryPhotoUpload').style.display='none';setStatus('photoStatus','✓ Photo Added');}
   catch(error){$('retryPhotoUpload').style.display='inline-block';setStatus('photoStatus','Photo could not be added. Please try again.');}
-  finally{greetingGenerationBusy=false;updateGreetingActions();$('mainStatus').textContent='✓ Your greeting card is ready! You can now share the link.'}
+  finally{greetingGenerationBusy=false;updateGreetingActions();$('mainStatus').textContent='✓ Greeting card is ready.'}
  };
  photo.onerror=()=>setStatus('photoStatus','Could not prepare the cropped preview.');
  photo.src=cropped;
