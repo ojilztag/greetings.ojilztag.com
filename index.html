@@ -584,11 +584,17 @@ function renderTemplateBatch(){
  const more=$('templateLoadMore');
  if(more){more.hidden=renderedTemplateCount>=templates.length;more.disabled=renderedTemplateCount>=templates.length;more.textContent=renderedTemplateCount>=templates.length?'All '+templates.length+' designs loaded':`Load More Designs · ${renderedTemplateCount} / ${templates.length}`;}
 }
+function resetTemplateCatalogueToTen(){
+ const grid=$('templateGrid');if(!grid)return;grid.innerHTML='';renderedTemplateCount=0;renderTemplateBatch();
+}
 function ensureTemplateBatchThrough(index){
  const target=Math.max(0,Math.min(templates.length-1,Number(index)||0));
  while(renderedTemplateCount<=target&&renderedTemplateCount<templates.length)renderTemplateBatch();
  const grid=$('templateGrid');
  grid?.querySelectorAll('[data-template-index]').forEach(button=>button.setAttribute('aria-pressed',Number(button.dataset.templateIndex)===selectedTemplateIndex?'true':'false'));
+}
+function resetPhotoShapeCatalogueToTen(){
+ const root=$('photoShapeCollections');if(!root)return;root.innerHTML='';renderedPhotoShapeCount=0;renderPhotoShapeBatch();
 }
 function renderTemplateChoices(){
  const grid=$('templateGrid');if(!grid)return;renderedTemplateCount=0;
@@ -596,12 +602,12 @@ function renderTemplateChoices(){
   grid.addEventListener('click',event=>{
    const button=event.target.closest('[data-template-index]');if(!button)return;
    const index=Number(button.dataset.templateIndex);if(!Number.isInteger(index)||!templates[index])return;
-   activeTemplate=templates[index];selectedTemplateIndex=index;
+   activeTemplate=templates[index];selectedTemplateIndex=index;$('photoShapeField').open=false;resetPhotoShapeCatalogueToTen();
    // A new template restores its own photo-frame concept and coordinated palette.
    resetPhotoShapeForTemplate();
    Object.assign(design,{name:activeTemplate.name,a:activeTemplate.bg,b:activeTemplate.bg2,gold:activeTemplate.accent});
    grid.querySelectorAll('[data-template-index]').forEach(item=>item.setAttribute('aria-pressed',Number(item.dataset.templateIndex)===index?'true':'false'));
-   setStatus('templateStatus',`Template ${String(index+1).padStart(2,'0')} · ${activeTemplate.name} selected`);
+   setStatus('templateStatus',`Template ${String(index+1).padStart(2,'0')} · ${activeTemplate.name} selected`);$('templateSelectedSummary').textContent=`Selected: ${String(index+1).padStart(2,'0')} · ${activeTemplate.name}`;
    $('previewTemplateName').textContent=String(index+1).padStart(2,'0')+' · '+activeTemplate.name;
    $('previewConcept').textContent=activeTemplate.conceptEn;drawCard();returnToGreetingCardPreview();greetingCreatedTracked=false;
   });
@@ -620,7 +626,7 @@ function renderTemplateChoices(){
 }
 
 $('templateStatus').textContent='Template 01 · '+templates[selectedTemplateIndex].name+' selected';$('previewTemplateName').textContent='01 · '+templates[selectedTemplateIndex].name;
-$('previewConcept').textContent=templates[0].conceptEn;
+$('previewConcept').textContent=templates[0].conceptEn;$('templateSelectedSummary').textContent='Selected: 01 · '+templates[selectedTemplateIndex].name;
 // The greeting artwork is intentionally logo-free; OJILZTAG.COM appears only in the digital-support footer.
 function markGreetingCreated(){if(greetingCreatedTracked)return;greetingCreatedTracked=true;trackEvent('greeting_created')}
 function setStatus(id,msg){const el=$(id);el.textContent='';if(id==='photoStatus'){const state=$('photoFileState');if(state){const value=String(msg);state.classList.remove('is-loading','is-ready');if(/Crop applied|Generating|preparing|saving|verifying/i.test(value)){state.textContent='Generating…';state.classList.add('is-loading')}else if(value.startsWith('✓')){state.textContent='✓ Photo Added';state.classList.add('is-ready')}else if(/upload failed|could not|timed out|request could not|too many photo/i.test(value)){state.textContent=value.length>180?value.slice(0,177)+'…':value;state.classList.add('is-error')}else if(/cancelled|No photo selected/i.test(value)){state.textContent='No file chosen'}else if(value){state.textContent='Photo selected'}}}el.appendChild(document.createTextNode(String(msg)))}
@@ -866,7 +872,7 @@ function renderQuickShapePresets(){
  grid.innerHTML=QUICK_SHAPE_PRESETS.map(item=>'<button type="button" class="quick-shape-choice" data-quick-shape="'+item.id+'" aria-pressed="'+(selectedQuickPresetId===item.id?'true':'false')+'"><span class="quick-shape-glyph" data-shape="'+item.shape+'" aria-hidden="true"></span><span>'+item.name+'</span></button>').join('');
  grid.addEventListener("click",event=>{
   const button=event.target.closest("[data-quick-shape]");if(!button)return;
-  selectedQuickPresetId=button.dataset.quickShape;selectedPhotoFrameIndex=null;selectedFrameVariation="template";
+  selectedQuickPresetId=button.dataset.quickShape;selectedPhotoFrameIndex=null;selectedFrameVariation="template";$("templateField").open=false;resetTemplateCatalogueToTen();
   grid.querySelectorAll("[data-quick-shape]").forEach(item=>item.setAttribute("aria-pressed",String(item.dataset.quickShape===selectedQuickPresetId)));
   updatePhotoShapeSelection();drawCard();greetingCreatedTracked=false;
   returnToGreetingCardPreview();
@@ -879,7 +885,7 @@ function updatePhotoShapeSelection(){
  const root=$("photoShapeCollections");
  if(root)root.querySelectorAll("[data-photo-shape-index]").forEach(button=>button.setAttribute("aria-pressed",String(selectedPhotoFrameIndex===Number(button.dataset.photoShapeIndex))));
  const status=$("photoShapeStatus");
- if(status){const selectedName=selectedQuickPresetId?(QUICK_SHAPE_PRESETS.find(item=>item.id===selectedQuickPresetId)?.name||"Quick Preset"):Number.isInteger(selectedPhotoFrameIndex)?PHOTO_FRAME_NAMES[selectedPhotoFrameIndex]||("Shape "+(selectedPhotoFrameIndex+1)):PHOTO_FRAME_NAMES[activeTemplate?.photoFrameIndex]||"Template Default";status.textContent="Selected Photo Shape · "+selectedName;}
+ if(status){const selectedName=selectedQuickPresetId?(QUICK_SHAPE_PRESETS.find(item=>item.id===selectedQuickPresetId)?.name||"Quick Preset"):Number.isInteger(selectedPhotoFrameIndex)?PHOTO_FRAME_NAMES[selectedPhotoFrameIndex]||("Shape "+(selectedPhotoFrameIndex+1)):PHOTO_FRAME_NAMES[activeTemplate?.photoFrameIndex]||"Template Default";status.textContent="Selected Photo Shape · "+selectedName;const summary=$("photoShapeSelectedSummary");if(summary)summary.textContent="Selected: "+selectedName;}
 }
 function resetPhotoShapeForTemplate(){
  // A new template owns its original photo concept and default frame.
@@ -943,7 +949,7 @@ function renderPhotoShapeCollections(){
  root.addEventListener('click',event=>{
   const button=event.target.closest('[data-photo-shape-index]');if(!button)return;
   const index=Number(button.dataset.photoShapeIndex);if(!Number.isInteger(index)||index<0||index>=PHOTO_FRAME_NAMES.length)return;
-  selectedPhotoFrameIndex=index;selectedFrameVariation="template";selectedQuickPresetId=null;
+  selectedPhotoFrameIndex=index;selectedFrameVariation="template";selectedQuickPresetId=null;$("templateField").open=false;resetTemplateCatalogueToTen();
   $("quickShapeGrid")?.querySelectorAll("[data-quick-shape]").forEach(item=>item.setAttribute("aria-pressed","false"));
   $("quickShapeGrid")?.querySelectorAll("[data-quick-shape]").forEach(item=>item.setAttribute("aria-pressed","false"));
   updatePhotoShapeSelection();drawCard();greetingCreatedTracked=false;
