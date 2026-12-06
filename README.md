@@ -179,3 +179,73 @@ This section records the latest owner-requested behavior and supersedes older ch
 - Mobile autoplay is browser-controlled. The visible Play Christmas Bells button remains the manual fallback. Source inspection cannot confirm audible playback on a specific handset; that still needs real-device testing.
 
 The source updates for this correction are committed to `main`. This is a source-level record, not a claim that all mobile/browser flows have been live-tested.
+
+
+## Owner-approved project history and recovery snapshot — 6 December 2026
+
+This section is the latest source-of-truth record for the December 6 UI, catalogue, pagination, and backup decisions. Where older notes in this README describe different chooser behavior, this section supersedes them.
+
+### Full repository backup
+
+- **Backup branch:** [backup/stable-2026-12-06](https://github.com/ojilztag/greetings.ojilztag.com/tree/backup/stable-2026-12-06)
+- **Snapshot source commit:** `129d1d1f0b3d51ea4e5403bde59b08dfb63daf97`
+- **Snapshot ZIP:** [Download the complete repository snapshot](https://github.com/ojilztag/greetings.ojilztag.com/archive/refs/heads/backup/stable-2026-12-06.zip)
+- The backup branch was created from the production `main` commit above. It preserves the repository files and assets as they existed at that exact commit.
+- Keep this branch as a recovery point. Do not edit, delete, or force-push it unless the owner explicitly asks.
+
+### User-approved UI history
+
+1. Removed the separate card-preview popup. The greeting card remains previewed inline.
+2. Added Previous and Next controls in one row above the share action.
+3. Changed the main share action label to **Share This Greeting**.
+4. Added **Try Another Template or Shape**. It opens both selection sections and scrolls to the selection area; it does not clear either current selection.
+5. Moved that button to the former **PREMIUM HIGH-RESOLUTION PORTRAIT GREETING** label position. Removed the old lower duplicate button.
+6. Styled the ready status as a centered rounded message box. Its final visible text is **✓ Greeting card is ready.** The longer “You can now share the link” wording was removed.
+7. Arranged the creation controls in this order: Add a Photo; Choose Card Template; Choose Photo Shape; Recipient’s Name; Your Name; Choose or Edit Greeting; Review & Share; Share This Link.
+8. Simplified frontend helper copy: removed the optional labels, the “comma will not appear” note, and the visible 160-character counter/helper text. The 160-grapheme input limit remains enforced internally.
+
+### Template and Photo Shape catalogue rules — authoritative
+
+The Template and Photo Shape catalogues are linked by the following rules. Preserve the same behavior in both catalogues; do not implement one side differently.
+
+- Both catalogues load progressively in batches of 10. “Load More” appends the next 10 and updates its own count.
+- If the visitor has loaded many Templates (for example, 50) and then deliberately chooses a Photo Shape, reset the Template catalogue's visible pagination to the first 10. Keep the chosen Template selected and visible even if it is outside those first 10.
+- If the visitor has loaded many Photo Shapes (for example, 50) and then deliberately chooses a Template, reset the Photo Shape catalogue's visible pagination to the first 10. Keep the chosen Shape selected and visible even if it is outside those first 10.
+- Choosing a new Template applies that Template's own default photo-frame concept. The selected Template must remain selected; its default Shape state and visible Shape selection summary must stay synchronized.
+- Choosing a Shape changes the photo-frame selection while preserving the selected Template.
+- The selected item must never disappear, become hidden, or be visually represented as unselected merely because the other catalogue was reset. A selected item beyond the first 10 is pinned visibly alongside the first batch until the visitor loads enough batches to naturally include it; rendering must not create duplicate buttons.
+- Navigating to Review / Preview and returning must **not** reset the loaded count in either catalogue. Review navigation may collapse the accordions, but it must preserve the current pagination and selection.
+- Merely opening, closing, or minimizing an accordion must not reset its catalogue. Pagination reset is triggered by an explicit selection in the other catalogue, not by accordion visibility.
+- Never reset both catalogues as a side effect of Review / Preview navigation.
+
+### Catalogue integrity and content audit
+
+- The source contains 100 Template entries, 100 Photo Shape IDs, and 100 Photo Shape display names.
+- The December 6 source audit found no duplicate Template mood labels, no duplicate Shape display names, and no duplicate Shape IDs.
+- Template concept copy was diversified using each Template's mood and design concept. A uniqueness guard was added for the 100 Template concepts.
+- The visible Load More counts refer to the 100 catalogue entries. Quick Shape Presets remain a separate convenience set and are not counted as part of the 100 full-catalogue shapes.
+
+### Source commits and deployment record
+
+- `59707ca9005cbaa2103ecfbb652b2800a59318da` — initial catalogue reset behavior and frontend helper-copy cleanup.
+- `8a07a53dcf7df4f85809fe00342adeb8a7527fd1` — removed the remaining optional label.
+- `563146fe30a22d4a398f2a29ec503745c6bc88ea` — began preserving pagination and pinning selected items; its workflow was cancelled when a newer commit superseded it.
+- `129d1d1f0b3d51ea4e5403bde59b08dfb63daf97` — corrected Template-to-Shape reset order so the new Template's default shape is set before the first 10 Shape options are rendered. GitHub Actions completed successfully for this commit.
+- The final source check confirmed: Review navigation does not reset pagination; accordion toggle does not reset pagination; selected Template and Shape are pinned when outside the first 10; Load More avoids duplicate entries.
+- Successful GitHub Actions workflow for the latest production source at snapshot time: [run 47601930454](https://github.com/ojilztag/greetings.ojilztag.com/actions/runs/47601930454).
+- This records source and deployment workflow status. It is not a claim that every mobile browser, photo upload, share, or card-rendering path has been manually tested on physical devices.
+
+### SEO and verification history
+
+- Added the Google Search Console HTML verification file `google472d00de5a72479b.html`; the owner confirmed Search Console showed ownership auto-verified.
+- Added and submitted `sitemap.xml`; the owner confirmed Search Console reported successful submission and one discovered page.
+- Submitted the homepage for indexing; Search Console confirmed the URL was available to Google and the indexing request was accepted. This is an indexing request, not proof that Google has indexed the page.
+- Added `favicon.svg` and its links in `index.html`; the relevant GitHub Actions deployment completed successfully.
+
+### Backup scope and exclusions
+
+The `backup/stable-2026-12-06` branch and ZIP preserve the Git repository snapshot only. They do not back up live Google Drive user photos, Google Sheets records, Apps Script Script Properties/secrets, or the currently deployed Apps Script runtime/configuration. Those require a separate owner-controlled Google-side backup. Do not run destructive setup/reset functions to make this repository backup.
+
+### Recovery
+
+Use the [6 December 2026 backup branch](https://github.com/ojilztag/greetings.ojilztag.com/tree/backup/stable-2026-12-06) or its [ZIP archive](https://github.com/ojilztag/greetings.ojilztag.com/archive/refs/heads/backup/stable-2026-12-06.zip) to recover the exact snapshot. Review the intended recovery point before restoring; do not force-push the backup branch or overwrite newer approved work without explicit owner authorization.
