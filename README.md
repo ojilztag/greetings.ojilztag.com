@@ -287,3 +287,38 @@ This section supersedes any earlier README wording that says choosing one catalo
 - **Snapshot commit:** `2d68556bc67ff66d7f7bcad746d3d5a31696cf7a`
 - **ZIP archive:** [Download the selection-fix source snapshot](https://github.com/ojilztag/greetings.ojilztag.com/archive/refs/heads/backup/stable-2026-12-06-selection-fix.zip)
 - This is a repository-source backup only. It does not include live Google Drive uploads, Google Sheets records, Apps Script secrets/properties, or Apps Script deployment configuration.
+
+
+## Performance and bug-fix pass — 6 December 2026
+
+### Pre-change recovery point
+
+- **Backup branch:** [backup/pre-performance-2026-12-06](https://github.com/ojilztag/greetings.ojilztag.com/tree/backup/pre-performance-2026-12-06)
+- **Snapshot commit:** `9cfd3243401a48c6ab6a16691da6fa47035bb5b5`
+- **ZIP:** [Download pre-performance source backup](https://github.com/ojilztag/greetings.ojilztag.com/archive/refs/heads/backup/pre-performance-2026-12-06.zip)
+
+### Audit findings
+
+- The public HTML entry point is a large single-file application (`index.html`, approximately 178 KB of source at the time of audit).
+- CropperJS and its stylesheet are loaded on demand when the visitor opens the photo crop editor, rather than being downloaded on every initial page view.
+- Google Fonts already use `display=swap` and preconnect hints.
+- The site logo is approximately 1.9 MB and is marked high priority because it appears in the initial viewport. This is a meaningful future asset-optimization target; do not replace it without preserving the logo's appearance and checking the mobile header.
+- The repository's background audio asset is approximately 2.9 MB, but the current public page source explicitly says background music and its playback controls have been removed. Do not preload or download this unused asset on the public page.
+- The source had a share-flow mismatch: it attempted native image-file sharing and called an unavailable `downloadCard()` fallback, contrary to the owner's link-only sharing requirement.
+
+### Implemented correction
+
+- Commit `7d4856ff238137ad8f0472d34e83ac0d686b5091` replaces the image-file share flow with text/link sharing only.
+- Supported browsers use the native share sheet with the promotional message and website URL.
+- Browsers without native sharing use clipboard copy when available, with a prompt fallback.
+- Removed image blob creation from the share action, native image-file sharing, and the broken image-download fallback call. This avoids unnecessary canvas export and PNG blob work during sharing.
+- Source re-fetch checks confirmed the image-share and download fallback paths are absent and the link/clipboard flow is present.
+- Existing greeting-ready status, lazy cropper loading, template catalogue, shape catalogue, selection rules, and preview behavior were left unchanged by this share fix.
+
+### Verification and remaining work
+
+- GitHub Actions for the share-flow fix was queued at the time of this README update. Check the workflow before claiming the change is deployed.
+- This was a targeted source audit and correction, not a full Lighthouse run or a real-device end-to-end test.
+- Next performance work should measure Core Web Vitals and image transfer size, then optimize the large logo asset (for example, a visually equivalent WebP/AVIF with a safe fallback) after a binary asset workflow is available.
+- Test on Android Chrome and desktop: initial page load, font rendering, template/shape Load More, cross-selection reset, Review round trip, cropper lazy-load, photo upload, generation, native link share, clipboard fallback, and Apps Script-connected upload.
+- Do not claim that every bug is solved or that the website is universally fast until these device/browser checks and performance measurements are complete.
