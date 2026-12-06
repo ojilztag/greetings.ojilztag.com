@@ -617,9 +617,9 @@ function renderTemplateChoices(){
   grid.addEventListener('click',event=>{
    const button=event.target.closest('[data-template-index]');if(!button)return;
    const index=Number(button.dataset.templateIndex);if(!Number.isInteger(index)||!templates[index])return;
-   activeTemplate=templates[index];selectedTemplateIndex=index;$('photoShapeField').open=false;resetPhotoShapeCatalogueToTen();
-   // A new template restores its own photo-frame concept and coordinated palette.
-   resetPhotoShapeForTemplate();
+   activeTemplate=templates[index];selectedTemplateIndex=index;$('photoShapeField').open=false;
+   // A new template restores its own photo-frame concept before refreshing the first ten shapes.
+   resetPhotoShapeForTemplate();resetPhotoShapeCatalogueToTen();
    Object.assign(design,{name:activeTemplate.name,a:activeTemplate.bg,b:activeTemplate.bg2,gold:activeTemplate.accent});
    grid.querySelectorAll('[data-template-index]').forEach(item=>item.setAttribute('aria-pressed',Number(item.dataset.templateIndex)===index?'true':'false'));
    setStatus('templateStatus',`Template ${String(index+1).padStart(2,'0')} · ${activeTemplate.name} selected`);$('templateSelectedSummary').textContent=`Selected: ${String(index+1).padStart(2,'0')} · ${activeTemplate.name}`;
