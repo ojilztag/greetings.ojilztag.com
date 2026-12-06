@@ -1485,11 +1485,12 @@ function downloadGreetingImage(blob,filename){
 }
 $('share').onclick=async()=>{
  if(!greetingRenderReady||greetingGenerationBusy)return;
+ let blob=null,file=null;
  try{
   markGreetingCreated();
   drawCard();
-  const blob=await blobOf(canvas,'image/png');
-  const file=new File([blob],currentId+'_CHRISTMAS_GREETING.png',{type:'image/png',lastModified:Date.now()});
+  blob=await blobOf(canvas,'image/png');
+  file=new File([blob],currentId+'_CHRISTMAS_GREETING.png',{type:'image/png',lastModified:Date.now()});
   const shareUrl='https://greetings.ojilztag.com/';
   const text='🎄 Create A Personalized Greeting Card And Share Your Heartfelt Wishes With The People Who Matter Most. ❤️\n\n💌 നിങ്ങളുടെ Greeting Card 🎨 Free 100+ Premium Designs-ൽ നിന്ന് മനോഹരമായ കാർഡ് തയ്യാറാക്കാം!\n\n👉 '+shareUrl+'\n\nഇത് നിങ്ങളുടെ പ്രിയപ്പെട്ടവർക്കു Share ചെയ്യൂ! 👍\n\nThank You ❤️';
   const supportsImageShare=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}));
@@ -1507,7 +1508,7 @@ $('share').onclick=async()=>{
  }catch(e){
   if(e.name==='AbortError'){
    trackEvent('share_cancelled',{channel:'native-image-share'});
-  }else{
+  }else if(blob&&file){
    try{
     await downloadGreetingImage(blob,file.name);
     trackEvent('download',{channel:'image-share-error-fallback'});
