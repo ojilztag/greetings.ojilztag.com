@@ -592,13 +592,14 @@ function renderTemplateBatch(){
  const grid=$('templateGrid');if(!grid)return;
  const end=Math.min(renderedTemplateCount+TEMPLATE_BATCH_SIZE,templates.length);
  const fragment=document.createDocumentFragment();
- for(let index=renderedTemplateCount;index<end;index++){const holder=document.createElement('div');holder.innerHTML=templateChoiceMarkup(templates[index],index).trim();fragment.appendChild(holder.firstElementChild);}
+ for(let index=renderedTemplateCount;index<end;index++){if(grid.querySelector('[data-template-index="'+index+'"]'))continue;const holder=document.createElement('div');holder.innerHTML=templateChoiceMarkup(templates[index],index).trim();fragment.appendChild(holder.firstElementChild);}
  grid.appendChild(fragment);renderedTemplateCount=end;applyPhotoShapeGlyphs(grid);
  const more=$('templateLoadMore');
  if(more){more.hidden=renderedTemplateCount>=templates.length;more.disabled=renderedTemplateCount>=templates.length;more.textContent=renderedTemplateCount>=templates.length?'All '+templates.length+' designs loaded':`Load More Designs · ${renderedTemplateCount} / ${templates.length}`;}
 }
 function resetTemplateCatalogueToTen(){
  const grid=$('templateGrid');if(!grid)return;grid.innerHTML='';renderedTemplateCount=0;renderTemplateBatch();
+ if(selectedTemplateIndex>=10){const holder=document.createElement('div');holder.innerHTML=templateChoiceMarkup(templates[selectedTemplateIndex],selectedTemplateIndex).trim();const selected=holder.firstElementChild;if(selected){grid.appendChild(selected);applyPhotoShapeGlyphs(selected);selected.setAttribute('aria-pressed','true');}}
 }
 function ensureTemplateBatchThrough(index){
  const target=Math.max(0,Math.min(templates.length-1,Number(index)||0));
@@ -608,13 +609,8 @@ function ensureTemplateBatchThrough(index){
 }
 function resetPhotoShapeCatalogueToTen(){
  const root=$('photoShapeCollections');if(!root)return;root.innerHTML='';renderedPhotoShapeCount=0;renderPhotoShapeBatch();
+ if(Number.isInteger(selectedPhotoFrameIndex)&&selectedPhotoFrameIndex>=10){const selected=photoShapeChoiceMarkup(selectedPhotoFrameIndex);root.appendChild(selected);applyPhotoShapeGlyphs(selected);selected.setAttribute('aria-pressed','true');}
 }
-// Minimize either catalogue back to its first ten visible options.
-document.querySelectorAll('#templateField,#photoShapeField').forEach(field=>field.addEventListener('toggle',()=>{
- if(field.open)return;
- if(field.id==='templateField')resetTemplateCatalogueToTen();
- else resetPhotoShapeCatalogueToTen();
-}));
 function renderTemplateChoices(){
  const grid=$('templateGrid');if(!grid)return;renderedTemplateCount=0;
  if(!grid.dataset.bound){
@@ -927,7 +923,7 @@ function renderPhotoShapeBatch(){
  const root=$('photoShapeCollections');if(!root)return;
  const end=Math.min(renderedPhotoShapeCount+PHOTO_SHAPE_BATCH_SIZE,PHOTO_FRAME_NAMES.length);
  const fragment=document.createDocumentFragment();
- for(let i=renderedPhotoShapeCount;i<end;i++)fragment.appendChild(photoShapeChoiceMarkup(i));
+ for(let i=renderedPhotoShapeCount;i<end;i++){if(root.querySelector('[data-photo-shape-index="'+i+'"]'))continue;fragment.appendChild(photoShapeChoiceMarkup(i));}
  root.appendChild(fragment);renderedPhotoShapeCount=end;applyPhotoShapeGlyphs(root);updatePhotoShapeSelection();
  const more=$('photoShapeLoadMore');
  if(more){more.hidden=renderedPhotoShapeCount>=PHOTO_FRAME_NAMES.length;more.disabled=renderedPhotoShapeCount>=PHOTO_FRAME_NAMES.length;more.textContent=renderedPhotoShapeCount>=PHOTO_FRAME_NAMES.length?'All '+PHOTO_FRAME_NAMES.length+' shapes loaded':`Load More Shapes · ${renderedPhotoShapeCount} / ${PHOTO_FRAME_NAMES.length}`;}
@@ -935,7 +931,7 @@ function renderPhotoShapeBatch(){
 // Roadmap shortcuts: each compact step scrolls to its matching editor control.
 document.querySelector('.creation-roadmap')?.addEventListener('click',async event=>{
  const reviewLink=event.target.closest('[data-roadmap-target="previewHeading"]');
- if(reviewLink){$('templateField').open=false;$('photoShapeField').open=false;resetTemplateCatalogueToTen();resetPhotoShapeCatalogueToTen();}
+ if(reviewLink){$('templateField').open=false;$('photoShapeField').open=false;}
  const shareLink=event.target.closest('[data-roadmap-share]');
  if(shareLink){
   const shareUrl='https://greetings.ojilztag.com/';
