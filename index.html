@@ -1380,39 +1380,35 @@ $('senderName').addEventListener('input',()=>{scheduleCardDraw();greetingCreated
 function normalisePhone(v){let n=String(v||'').replace(/[^0-9]/g,'');if(n.length===10)n='91'+n;if(n.length<10||n.length>15)return '';return n}
 $('share').onclick=async()=>{
  if(!greetingRenderReady||greetingGenerationBusy)return;
- const shareUrl='https://greetings.ojilztag.com/';
- const shareMessage='🎄 Create A Personalized Greeting Card And Share Your Heartfelt Wishes With The People Who Matter Most. ❤️\n\n💌 നിങ്ങളുടെ Greeting Card 🎨 Free 100+ Premium Designs-ൽ നിന്ന് മനോഹരമായ കാർഡ് തയ്യാറാക്കാം!\n\n👉 '+shareUrl+'\n\nഇത് നിങ്ങളുടെ പ്രിയപ്പെട്ടവർക്കു Share ചെയ്യൂ! 👍\n\nThank You ❤️';
  try{
   markGreetingCreated();
-  trackEvent('share_started',{channel:'text-link'});
-  if(navigator.share){
-   await navigator.share({title:'Create Your Own Greeting Card',text:shareMessage,url:shareUrl});
-   trackEvent('share_completed',{channel:'text-link'});
-   setStatus('mainStatus','✓ Greeting link shared.');
-  }else if(navigator.clipboard&&navigator.clipboard.writeText){
-   await navigator.clipboard.writeText(shareMessage);
-   trackEvent('share_completed',{channel:'clipboard'});
-   setStatus('mainStatus','✓ Greeting link copied. Share it with your loved ones.');
+  drawCard();
+  const blob=await blobOf(canvas,'image/png');
+  const file=new File([blob],currentId+'_CHRISTMAS_GREETING.png',{type:'image/png',lastModified:Date.now()});
+  const shareUrl='https://greetings.ojilztag.com/';
+  const text='🎄 Create A Personalized Greeting Card And Share Your Heartfelt Wishes With The People Who Matter Most. ❤️\n\n💌 നിങ്ങളുടെ Greeting Card 🎨 Free 100+ Premium Designs-ൽ നിന്ന് മനോഹരമായ കാർഡ് തയ്യാറാക്കാം!\n\n👉 '+shareUrl+'\n\nഇത് നിങ്ങളുടെ പ്രിയപ്പെട്ടവർക്കു Share ചെയ്യൂ! 👍\n\nThank You ❤️';
+  const supportsImageShare=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}));
+  trackEvent('share_started',{channel:supportsImageShare?'native-image-share':'text-link-fallback'});
+  if(supportsImageShare){
+   setStatus('mainStatus','Sharing your greeting card image…');
+   await navigator.share({files:[file],title:'Merry Christmas 2026 · Happy New Year 2027',text});
+   trackEvent('share_completed',{channel:'native-image-share'});
+   setStatus('mainStatus','✓ Greeting card image shared.');
   }else{
-   window.prompt('Copy and share this greeting message:',shareMessage);
-   setStatus('mainStatus','Copy the greeting link and share it with your loved ones.');
+   await downloadCard();
+   trackEvent('download',{channel:'image-share-fallback'});
+   setStatus('mainStatus','Image sharing is unavailable on this device/browser. Your greeting card image has been downloaded. Please attach the downloaded image in WhatsApp and share this link: '+shareUrl);
   }
- }catch(error){
-  if(error&&error.name==='AbortError'){
-   trackEvent('share_cancelled',{channel:'text-link'});
-   setStatus('mainStatus','Sharing cancelled.');
+ }catch(e){
+  if(e.name==='AbortError'){
+   trackEvent('share_cancelled',{channel:'native-image-share'});
   }else{
    try{
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-     await navigator.clipboard.writeText(shareMessage);
-     setStatus('mainStatus','✓ Greeting link copied. Share it with your loved ones.');
-    }else{
-     window.prompt('Copy and share this greeting message:',shareMessage);
-     setStatus('mainStatus','Copy the greeting link and share it with your loved ones.');
-    }
-    trackEvent('share_completed',{channel:'clipboard-fallback'});
-   }catch(fallbackError){
-    setStatus('mainStatus','Could not open sharing or copy the link. Please try again.');
+    await downloadCard();
+    trackEvent('download',{channel:'image-share-error-fallback'});
+    setStatus('mainStatus','Direct sharing did not work. Your greeting card image has been downloaded. Please attach it in WhatsApp and share this link: https://greetings.ojilztag.com/');
+   }catch(downloadError){
+    setStatus('mainStatus','Sharing and image download both failed. Please try again. '+downloadError.message);
    }
   }
  }
