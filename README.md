@@ -365,3 +365,15 @@ This section supersedes any earlier README wording that says choosing one catalo
 - The first audit attempt failed because the workflow did not check out the repository before reading its Lighthouse configuration files.
 - Commit `ab7de649e62c68e79b63f2d0da5b5aafbcb19d6a` adds the required `actions/checkout@v4` step before the Lighthouse action.
 - A fresh mobile + desktop audit was automatically queued for this corrected workflow. Use the latest “Website Performance Audit” run in GitHub Actions for the actual scores and downloadable reports.
+
+
+### Clarification: image-share fallback behavior restored — 6 December 2026
+
+- The owner clarified that the greeting card image should still be downloadable as a fallback when direct image sharing is unavailable or fails. The intended flow is **not** link-only in that fallback case.
+- Commit `1630dfb8366481d016a475f735907c1dd65014a8` restores the previously working share handler from the pre-performance backup while retaining the current performance and catalogue changes elsewhere in `index.html`.
+- If the browser supports native file sharing, the generated greeting image is shared directly.
+- If native file sharing is unavailable, the card image is downloaded and the status explains that the user can attach it in WhatsApp and share the site link.
+- If native sharing errors, the handler attempts the image-download fallback.
+- If the user explicitly cancels the native share sheet (`AbortError`), it does not force a download.
+- If both sharing and downloading fail, a clear error status is shown.
+- This corrects the earlier interpretation that all image-download fallback behavior should be removed.
