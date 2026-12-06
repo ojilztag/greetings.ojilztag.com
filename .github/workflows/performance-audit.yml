@@ -2,6 +2,11 @@ name: Website Performance Audit
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "index.html"
+      - ".github/workflows/performance-audit.yml"
+      - ".github/lighthouse/**"
   schedule:
     - cron: "0 3 * * 1"
 
