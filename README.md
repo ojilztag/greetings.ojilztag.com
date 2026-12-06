@@ -377,3 +377,14 @@ This section supersedes any earlier README wording that says choosing one catalo
 - If the user explicitly cancels the native share sheet (`AbortError`), it does not force a download.
 - If both sharing and downloading fail, a clear error status is shown.
 - This corrects the earlier interpretation that all image-download fallback behavior should be removed.
+
+
+### Latest status review and Lighthouse configuration correction — 6 December 2026
+
+- Confirmed the latest public Pages deployment for commit `4e48d0361ab0290b978d89f07e132c0d47bdf1ee` completed successfully. This confirms the source was published; it is not a substitute for browser/device testing.
+- Inspected the latest Lighthouse audit run (`47604467982`): the desktop job completed successfully, but the mobile job failed before collecting measurements because Lighthouse CI does not accept `preset: mobile`. This was an audit-configuration error, not evidence of a website runtime failure.
+- Corrected `.github/lighthouse/lighthouserc-mobile.json` by removing the unsupported preset. Lighthouse's default collection settings provide the mobile emulation profile; the desktop configuration remains explicitly set to `desktop`.
+- A new audit is triggered by this configuration change. Check the newest “Website Performance Audit” run and its artifacts before reporting scores. No mobile or desktop score is asserted in this entry.
+- **Logo optimization remains outstanding:** the original `ojilztag-christmas-logo.png` is still the active asset (1,907,931 bytes). The logo has not been converted or replaced. Keep the original intact; a visually verified WebP/AVIF derivative and responsive/fallback markup are still required. No user upload is required if the repository asset can be processed directly.
+- **Remaining real-world verification:** test the live page on Android Chrome and desktop, including both catalogues open simultaneously, cross-selection pagination reset and pinning, Load More duplicate prevention, Review/Preview round trip, cropper lazy-load, photo upload/generation, native image share and download fallback. These cannot be certified from source inspection alone.
+- The existing selection rules, card content, and share fallback behavior are intentionally preserved; this pass only corrected the Lighthouse mobile audit configuration and documented verified status.
