@@ -322,3 +322,39 @@ This section supersedes any earlier README wording that says choosing one catalo
 - Next performance work should measure Core Web Vitals and image transfer size, then optimize the large logo asset (for example, a visually equivalent WebP/AVIF with a safe fallback) after a binary asset workflow is available.
 - Test on Android Chrome and desktop: initial page load, font rendering, template/shape Load More, cross-selection reset, Review round trip, cropper lazy-load, photo upload, generation, native link share, clipboard fallback, and Apps Script-connected upload.
 - Do not claim that every bug is solved or that the website is universally fast until these device/browser checks and performance measurements are complete.
+
+
+## Further speed and reliability work — 6 December 2026
+
+### Implemented on the public page
+
+- Commit `6376208a782976d1ac6ccb18e1b2851e3d266c1e` reduces decorative snow particles from 18 to 8 on screens 600px wide or narrower; desktop retains 18. The existing reduced-motion preference remains respected.
+- Live greeting redraws triggered by typing in the recipient name, sender name, or message are coalesced to at most one scheduled draw per animation frame. This avoids repeatedly redrawing the 1200×1600 canvas for multiple input events arriving in the same frame.
+- Existing direct redraws used by explicit template/shape changes, photo crop, preview, and final share remain synchronous so the card is current when exported.
+- Commit `7d4856ff238137ad8f0472d34e83ac0d686b5091` keeps the share action link-only, using the native share sheet where available and clipboard/prompt fallback otherwise. It does not generate or download a card image as a share fallback.
+
+### Automated Lighthouse checks
+
+- Added `.github/workflows/performance-audit.yml`.
+- Added mobile and desktop Lighthouse CI configurations:
+  - `.github/lighthouse/lighthouserc-mobile.json`
+  - `.github/lighthouse/lighthouserc-desktop.json`
+- Audits run three times for each profile on pushes affecting the page or audit configuration, can be started manually from GitHub Actions, and are scheduled weekly.
+- Reports are retained as GitHub Actions workflow artifacts; no public report upload is configured.
+- Initial warning thresholds: mobile performance 0.70, desktop performance 0.75, accessibility 0.85, best practices 0.85, SEO 0.90. These are warning thresholds for monitoring, not a claim that the current site has achieved those scores.
+- The Lighthouse workflow itself must complete before real performance scores can be reported. Open the Actions tab and inspect the “Website Performance Audit” run and its artifacts.
+
+### Current measured facts and outstanding optimizations
+
+- At the time of the source audit, `index.html` was approximately 178 KB and the logo PNG was approximately 1.9 MB. The logo was already marked high priority and asynchronously decoded.
+- The original logo has not yet been replaced or converted. A visual-equivalence check is required before shipping a WebP/AVIF derivative; avoid replacing the source logo with a low-quality approximation.
+- The unused background music file is approximately 2.9 MB and is not referenced by the public page's current playback code. Keep it out of the initial page load.
+- No real-user Core Web Vitals field data, physical Android device test, or completed Lighthouse score is claimed by this source change alone.
+- Follow-up verification should cover mobile and desktop LCP, CLS, INP, total transferred bytes, image optimization, template/shape selection and pagination, Review round trip, cropper lazy-load, photo upload, card generation, native share and clipboard fallback.
+
+### Current performance source history
+
+- Pre-change recovery point: `backup/pre-performance-2026-12-06`, snapshot `9cfd3243401a48c6ab6a16691da6fa47035bb5b5`.
+- Link-only share correction: `7d4856ff238137ad8f0472d34e83ac0d686b5091`.
+- Mobile particle and redraw scheduling: `6376208a782976d1ac6ccb18e1b2851e3d266c1e`.
+- Lighthouse workflow and profiles: `92c7aff95ae940aa549a7aa3484bac01de77e918` plus the mobile/desktop config commits.
