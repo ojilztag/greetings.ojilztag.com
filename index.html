@@ -697,11 +697,11 @@ function ensureCropperLoaded(){
  });
  return cropperLoadPromise;
 }
-// Portrait 3:4 crop: keeps the user's chosen crop without forcing a second fill-crop.
+// Match each upload's natural aspect ratio so full group photos remain visible.
 let activeCropAspectRatio=3/4;
 async function openPhotoCrop(file){
  await ensureCropperLoaded();
- destroyCropper();cropObjectUrl=URL.createObjectURL(file);const stage=$('cropStage'),modal=$('cropModal');modal.classList.add('open');activeCropAspectRatio=photo&&photo.naturalWidth>photo.naturalHeight?photo.naturalWidth/photo.naturalHeight:3/4;const ratio=activeCropAspectRatio;
+ destroyCropper();cropObjectUrl=URL.createObjectURL(file);const stage=$('cropStage'),modal=$('cropModal');modal.classList.add('open');activeCropAspectRatio=photo&&photo.naturalWidth&&photo.naturalHeight?photo.naturalWidth/photo.naturalHeight:3/4;const ratio=activeCropAspectRatio;
  const fitStage=()=>{const box=modal.querySelector('.modal-box'),available=Math.max(180,Math.min(480,box.clientWidth-30)),maxHeight=Math.max(180,Math.min(window.innerHeight*.48,520));const width=Math.min(available,maxHeight*ratio);stage.style.minHeight='0px';stage.style.width=Math.round(width)+'px';stage.style.height=Math.round(width/ratio)+'px'};
  fitStage();
  return new Promise((resolve,reject)=>{
@@ -1080,13 +1080,13 @@ function customPhotoShapePoints(index,count=64){
  // Each custom frame gets its own multi-harmonic silhouette, not a recycled preset.
  const lobes=3+((i*7+2)%11),harmonic=2+((i*5+1)%7);
  const amplitude=.055+((i*13+3)%17)*.0085,secondary=.018+((i*11+4)%9)*.006;
- const phase=i*2.399963229728653,vertical=.84+((i*3+2)%13)*.024;
+ const phase=i*2.399963229728653,vertical=Math.min(1,.84+((i*3+2)%13)*.024);
  const rotation=((i*17+7)%37-18)*Math.PI/180,shoulder=.035+((i*19+1)%9)*.009;
  const points=[];
  for(let n=0;n<count;n++){
   const a=-Math.PI/2+rotation+n*Math.PI*2/count;
   const wave=1+amplitude*Math.cos(lobes*a+phase)+secondary*Math.cos(harmonic*a-phase*.73)+shoulder*Math.sin((lobes+harmonic)*a+phase*.41);
-  const taper=1-.075*Math.cos(a*2+phase*.31),radius=Math.max(.58,wave*taper);
+  const taper=1-.075*Math.cos(a*2+phase*.31),radius=Math.max(.58,Math.min(.96,wave*taper));
   points.push({x:.5+Math.cos(a)*.5*radius,y:.5+Math.sin(a)*.5*radius*vertical});
  }
  return points;
@@ -1113,7 +1113,7 @@ function tracePhotoShape(c,p,expand=0){
  case 'ticket':{const r=Math.min(34,h*.09);c.roundRect(x,y,w,h,r);c.moveTo(x,y+h*.32);c.arc(x,y+h*.32,r,Math.PI*1.5,Math.PI*.5,true);c.moveTo(x+w,y+h*.32);c.arc(x+w,y+h*.32,r,Math.PI*.5,Math.PI*1.5,true);break}
  case 'capsule':c.roundRect(x,y,w,h,Math.min(w,h)*.48);break;
  case 'octagon':{const q=Math.min(w,h)*.18;c.moveTo(x+q,y);c.lineTo(x+w-q,y);c.lineTo(x+w,y+q);c.lineTo(x+w,y+h-q);c.lineTo(x+w-q,y+h);c.lineTo(x+q,y+h);c.lineTo(x,y+h-q);c.lineTo(x,y+q);c.closePath();break}
- case 'leaf':c.moveTo(x+w*.5,y);c.bezierCurveTo(x+w*1.05,y+h*.18,x+w*.98,y+h*.8,x+w*.5,y+h);c.bezierCurveTo(x+w*.02,y+h*.8,-w*.05,y+h*.18,x+w*.5,y);c.closePath();break;
+ case 'leaf':c.moveTo(x+w*.5,y);c.bezierCurveTo(x+w,y+h*.18,x+w*.98,y+h*.8,x+w*.5,y+h);c.bezierCurveTo(x+w*.02,y+h*.8,x,y+h*.18,x+w*.5,y);c.closePath();break;
  case 'notched':{const q=Math.min(w,h)*.1;c.moveTo(x+q,y);c.lineTo(x+w-q,y);c.lineTo(x+w,y+q);c.lineTo(x+w,y+h-q);c.lineTo(x+w-q,y+h);c.lineTo(x+q,y+h);c.lineTo(x,y+h-q);c.lineTo(x,y+q);c.closePath();break}
  case 'arch':{const r=w/2;c.moveTo(x,y+h);c.lineTo(x,y+r);c.arc(x+w/2,y+r,r,Math.PI,0);c.lineTo(x+w,y+h);c.closePath();break}
  case 'diamond':c.moveTo(x+w/2,y);c.lineTo(x+w,y+h/2);c.lineTo(x+w/2,y+h);c.lineTo(x,y+h/2);c.closePath();break;
@@ -1125,11 +1125,11 @@ function tracePhotoShape(c,p,expand=0){
  case 'pentagon':case 'heptagon':case 'decagon':{const n=p.shape==='pentagon'?5:p.shape==='heptagon'?7:10;for(let i=0;i<n;i++){const a=-Math.PI/2+i*Math.PI*2/n,px=x+w/2+Math.cos(a)*w*.5,py=y+h/2+Math.sin(a)*h*.5;i?c.lineTo(px,py):c.moveTo(px,py)}c.closePath();break}
  case 'parallelogram':c.moveTo(x+w*.2,y);c.lineTo(x+w,y);c.lineTo(x+w*.8,y+h);c.lineTo(x,y+h);c.closePath();break;
  case 'trapezoid':c.moveTo(x+w*.18,y);c.lineTo(x+w*.82,y);c.lineTo(x+w,y+h);c.lineTo(x,y+h);c.closePath();break;
- case 'cloud':{c.moveTo(x+w*.15,y+h*.72);c.bezierCurveTo(x-w*.02,y+h*.58,x+w*.04,y+h*.36,x+w*.25,y+h*.34);c.bezierCurveTo(x+w*.27,y+h*.05,x+w*.58,y+h*.03,x+w*.66,y+h*.3);c.bezierCurveTo(x+w*.94,y+h*.23,x+w*1.04,y+h*.55,x+w*.83,y+h*.7);c.quadraticCurveTo(x+w*.75,y+h*.94,x+w*.5,y+h*.9);c.quadraticCurveTo(x+w*.25,y+h*.98,x+w*.15,y+h*.72);c.closePath();break}
+ case 'cloud':{c.moveTo(x+w*.15,y+h*.72);c.bezierCurveTo(x,y+h*.58,x+w*.04,y+h*.36,x+w*.25,y+h*.34);c.bezierCurveTo(x+w*.27,y+h*.05,x+w*.58,y+h*.03,x+w*.66,y+h*.3);c.bezierCurveTo(x+w*.94,y+h*.23,x+w,y+h*.55,x+w*.83,y+h*.7);c.quadraticCurveTo(x+w*.75,y+h*.94,x+w*.5,y+h*.9);c.quadraticCurveTo(x+w*.25,y+h*.98,x+w*.15,y+h*.72);c.closePath();break}
  case 'burst':{for(let i=0;i<24;i++){const a=-Math.PI/2+i*Math.PI/12,rr=i%2?.43:.5,px=x+w/2+Math.cos(a)*w*rr,py=y+h/2+Math.sin(a)*h*rr;i?c.lineTo(px,py):c.moveTo(px,py)}c.closePath();break}
  case 'quatrefoil':{c.moveTo(x+w*.5,y);c.bezierCurveTo(x+w*.78,y,x+w*.78,y+h*.22,x+w,y+h*.5);c.bezierCurveTo(x+w*.78,y+h*.78,x+w*.78,y+h,x+w*.5,y+h);c.bezierCurveTo(x+w*.22,y+h,x+w*.22,y+h*.78,x,y+h*.5);c.bezierCurveTo(x+w*.22,y+h*.22,x+w*.22,y,x+w*.5,y);c.closePath();break}
  case 'tombstone':{const r=w*.36;c.moveTo(x,y+h);c.lineTo(x,y+r);c.lineTo(x+w*.14,y+r);c.arc(x+w/2,y+r,r,Math.PI,0);c.lineTo(x+w,y+r);c.lineTo(x+w,y+h);c.closePath();break}
- case 'wave':c.moveTo(x,y+h*.12);c.bezierCurveTo(x+w*.32,y-h*.08,x+w*.66,y+h*.28,x+w,y+h*.1);c.lineTo(x+w,y+h*.9);c.bezierCurveTo(x+w*.66,y+h*1.08,x+w*.32,y+h*.72,x,y+h*.9);c.closePath();break;
+ case 'wave':c.moveTo(x,y+h*.12);c.bezierCurveTo(x+w*.32,y,x+w*.66,y+h*.28,x+w,y+h*.1);c.lineTo(x+w,y+h*.9);c.bezierCurveTo(x+w*.66,y+h,x+w*.32,y+h*.72,x,y+h*.9);c.closePath();break;
  case 'bookmark':c.moveTo(x,y);c.lineTo(x+w,y);c.lineTo(x+w,y+h);c.lineTo(x+w*.5,y+h*.78);c.lineTo(x,y+h);c.closePath();break;
  case 'kite':c.moveTo(x+w*.5,y);c.lineTo(x+w,y+h*.42);c.lineTo(x+w*.5,y+h);c.lineTo(x,y+h*.42);c.closePath();break;
  case 'shield2':c.moveTo(x+w*.5,y);c.lineTo(x+w,y+h*.18);c.lineTo(x+w*.88,y+h*.72);c.lineTo(x+w*.5,y+h);c.lineTo(x+w*.12,y+h*.72);c.lineTo(x,y+h*.18);c.closePath();break;
@@ -1141,8 +1141,8 @@ function tracePhotoShape(c,p,expand=0){
  case 'shield-pointed':{c.moveTo(x+w*.5,y);c.lineTo(x+w,y+h*.16);c.lineTo(x+w*.88,y+h*.7);c.lineTo(x+w*.5,y+h);c.lineTo(x+w*.12,y+h*.7);c.lineTo(x,y+h*.16);c.closePath();break}
  case 'bracket':{const q=w*.2;c.moveTo(x+q,y);c.lineTo(x+w-q,y);c.lineTo(x+w-q,y+h*.16);c.lineTo(x+w,y+h*.16);c.lineTo(x+w,y+h*.84);c.lineTo(x+w-q,y+h*.84);c.lineTo(x+w-q,y+h);c.lineTo(x+q,y+h);c.lineTo(x+q,y+h*.84);c.lineTo(x,y+h*.84);c.lineTo(x,y+h*.16);c.lineTo(x+q,y+h*.16);c.closePath();break}
  case 'concave':{c.moveTo(x,y);c.lineTo(x+w,y);c.quadraticCurveTo(x+w*.84,y+h*.5,x+w,y+h);c.lineTo(x,y+h);c.quadraticCurveTo(x+w*.16,y+h*.5,x,y);c.closePath();break}
- case 'wave-top':{c.moveTo(x,y+h*.2);c.quadraticCurveTo(x+w*.5,y-h*.08,x+w,y+h*.2);c.lineTo(x+w,y+h);c.lineTo(x,y+h);c.closePath();break}
- case 'wave-bottom':{c.moveTo(x,y);c.lineTo(x+w,y);c.lineTo(x+w,y+h*.8);c.quadraticCurveTo(x+w*.5,y+h*1.08,x,y+h*.8);c.closePath();break}
+ case 'wave-top':{c.moveTo(x,y+h*.2);c.quadraticCurveTo(x+w*.5,y,x+w,y+h*.2);c.lineTo(x+w,y+h);c.lineTo(x,y+h);c.closePath();break}
+ case 'wave-bottom':{c.moveTo(x,y);c.lineTo(x+w,y);c.lineTo(x+w,y+h*.8);c.quadraticCurveTo(x+w*.5,y+h,x,y+h*.8);c.closePath();break}
  case 'ribbon':{c.moveTo(x,y);c.lineTo(x+w,y);c.lineTo(x+w,y+h*.82);c.lineTo(x+w*.5,y+h);c.lineTo(x,y+h*.82);c.closePath();break}
  case 'crest':{c.moveTo(x+w*.5,y);c.quadraticCurveTo(x+w*.9,y+h*.08,x+w,y+h*.24);c.lineTo(x+w*.86,y+h*.78);c.lineTo(x+w*.5,y+h);c.lineTo(x+w*.14,y+h*.78);c.lineTo(x,y+h*.24);c.quadraticCurveTo(x+w*.1,y+h*.08,x+w*.5,y);c.closePath();break}
  case 'hex-rounded':{const q=w*.24;c.moveTo(x+q,y);c.lineTo(x+w-q,y);c.quadraticCurveTo(x+w,y,x+w,y+q);c.lineTo(x+w,y+h-q);c.quadraticCurveTo(x+w,y+h,x+w-q,y+h);c.lineTo(x+q,y+h);c.quadraticCurveTo(x,y+h,x,y+h-q);c.lineTo(x,y+q);c.quadraticCurveTo(x,y,x+q,y);c.closePath();break}
