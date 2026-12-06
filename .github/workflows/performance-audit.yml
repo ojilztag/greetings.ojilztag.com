@@ -10,9 +10,13 @@ permissions:
 
 jobs:
   lighthouse:
-    name: Lighthouse mobile and desktop audit
+    name: Lighthouse (${{ matrix.profile }})
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [mobile, desktop]
     steps:
       - name: Run Lighthouse against production
         uses: treosh/lighthouse-ci-action@v12
@@ -20,6 +24,6 @@ jobs:
           urls: |
             https://greetings.ojilztag.com/
           runs: 3
+          configPath: .github/lighthouse/lighthouserc-${{ matrix.profile }}.json
           uploadArtifacts: true
           temporaryPublicStorage: false
-          configPath: .github/lighthouse/lighthouserc.json
