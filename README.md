@@ -43,6 +43,18 @@ No catalogue, artwork, layout, photo-frame, upload, or backend redesign was part
 - Responsive mobile and desktop layout.
 - Admin interface and Google Apps Script-connected backend source.
 
+## FUTURE CONCEPT — OJILZTAG DIGITAL GREETINGS
+
+# OJILZTAG DIGITAL GREETINGS — One Platform. Every Celebration. Every Emotion.
+
+**Concept status:** Saved for future planning after the Christmas and New Year season.  
+**Concept type:** Long-term product vision / future development roadmap.  
+**Important:** This is a concept reference for later retrieval and planning. It does not mean these features are already built or included in the current MASTER FINAL website.
+
+This future concept is to develop the current greeting-card generator into a single, reusable digital greetings platform for Kerala celebrations, personal occasions, and Hindu, Christian, and Muslim festivals. The detailed scope and implementation are to be planned after New Year, using the existing MASTER FINAL as the preserved starting point.
+
+**Retrieval keywords:** OJILZTAG DIGITAL GREETINGS; One Platform. Every Celebration. Every Emotion.; FUTURE CONCEPT; Universal Digital Greetings Platform; post-New Year roadmap.
+
 ## 2A. Future development vision — Universal Digital Greetings Platform
 
 **This is the planned direction for development after the Christmas and New Year season. It is a future roadmap, not a description of features currently available in the MASTER FINAL website.**
