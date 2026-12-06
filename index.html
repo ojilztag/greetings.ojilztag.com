@@ -339,7 +339,7 @@ input[type=file]{padding:11px;background:#071d16;border:1px dashed #a68c51;color
    <div class="status" id="photoShapeStatus" aria-live="polite">Template Default · Selected</div>
    </div>
   </details>
-  <div class="field"><label for="recipientName">Recipient Name <span class="ml" lang="ml">· ലഭിക്കുന്നയാളുടെ പേര്</span> <span class="help-inline">(Optional · ഐച്ഛികം)</span></label><input class="input" id="recipientName" type="text" maxlength="36" autocomplete="name" placeholder="Enter recipient name"><p class="help">The name appears as “DEAR [NAME]” inside the greeting card. <span class="ml" lang="ml">പേര് നൽകിയാൽ കാർഡിൽ “DEAR [NAME]” ആയി വരും. കോമ ഉണ്ടായിരിക്കില്ല.</span></p></div>
+  <div class="field"><label for="recipientName">Recipient Name <span class="ml" lang="ml">· ലഭിക്കുന്നയാളുടെ പേര്</span></label><input class="input" id="recipientName" type="text" maxlength="36" autocomplete="name" placeholder="Enter recipient name"></div>
   <div class="field"><label for="senderName">Your Name <span class="ml" lang="ml">· നിങ്ങളുടെ പേര്</span> <span class="help-inline">(Optional · ഐച്ഛികം)</span></label><input class="input" id="senderName" type="text" maxlength="36" autocomplete="name" placeholder="Enter your name"><p class="help"><span class="ml" lang="ml">കാർഡിന്റെ താഴെ “WITH LOVE” എന്നതിന് ശേഷം നിങ്ങളുടെ പേര് വരും.</span></p></div>
   <div class="field"><label for="occasion">Greeting Occasion <span class="ml" lang="ml">· ആശംസയുടെ അവസരം</span></label><div class="occasion-fixed">Merry Christmas &amp; Happy New Year</div><input type="hidden" id="occasion" value="both">
   </div>
@@ -348,8 +348,8 @@ input[type=file]{padding:11px;background:#071d16;border:1px dashed #a68c51;color
   </div>
   <div class="field">
    <label for="message">Your Greeting Message <span class="ml" lang="ml">· നിങ്ങളുടെ ആശംസാ സന്ദേശം</span></label>
-   <textarea id="message" maxlength="160" aria-describedby="messageHelp messageCounter" placeholder="Write your Christmas &amp; New Year wish…">May the peace and wonder of Christmas fill your home, and may the New Year bring fresh hope, good health and happiness.</textarea>
-   <p class="help" id="messageHelp">Write or edit your own greeting here. Max 160 characters. <span class="ml" lang="ml">നിങ്ങൾക്ക് ഇഷ്ടമുള്ള സന്ദേശം എഴുതാം അല്ലെങ്കിൽ തിരുത്താം. പരമാവധി 160 അക്ഷരങ്ങൾ.</span></p><p class="help" id="messageCounter" aria-live="polite">0 / 160 characters · 0 / 160 അക്ഷരങ്ങൾ</p>
+   <textarea id="message" maxlength="160" placeholder="Write your Christmas &amp; New Year wish…">May the peace and wonder of Christmas fill your home, and may the New Year bring fresh hope, good health and happiness.</textarea>
+   
   </div>
   
  </section>
@@ -563,8 +563,8 @@ village:{en:'A storybook winter village with cosy seasonal charm.',ml:"മഞ്
 bells:{en:'Joyful bell motifs with bright celebratory accents.',ml:"ആഘോഷത്തിന്റെ സന്തോഷം പകരുന്ന മണികളുടെ മനോഹരമായ രൂപങ്ങൾ."},
 multipanel:{en:'A refined multi-panel colour composition with layered jewel tones and champagne-gold detailing.',ml:'ജ്വൽ ടോണുകളും ഷാംപെയ്ൻ ഗോൾഡ് ഡീറ്റെയിൽസും ചേർന്ന പ്രീമിയം മൾട്ടി-പാനൽ നിറക്കൂട്ട്.'}
 };
-templates.forEach((t,i)=>{t.photoFrameIndex=i;const c=STYLE_CONCEPTS[t.style]||{en:'A distinctive festive design with a coordinated colour palette.',ml:'ഒത്തിണങ്ങിയ നിറങ്ങളോടുകൂടിയ പ്രത്യേക ആഘോഷ ഡിസൈൻ.'};t.conceptEn=c.en+' Christmas warmth · New Year hope.';t.conceptMl=c.ml;});
-if(templates.length!==100||new Set(templates.map(t=>t.id)).size!==100||new Set(templates.map(t=>t.name)).size!==100)throw new Error('Template catalogue integrity check failed: expected 100 unique IDs and names.');
+templates.forEach((t,i)=>{t.photoFrameIndex=i;const c=STYLE_CONCEPTS[t.style]||{en:'A distinctive festive design with a coordinated colour palette.',ml:'ഒത്തിണങ്ങിയ നിറങ്ങളോടുകൂടിയ പ്രത്യേക ആഘോഷ ഡിസൈൻ.'};t.conceptEn=t.mood+' palette · '+c.en+' Christmas warmth · New Year hope.';t.conceptMl=t.mood+' · '+c.ml;});
+if(templates.length!==100||new Set(templates.map(t=>t.id)).size!==100||new Set(templates.map(t=>t.name)).size!==100||new Set(templates.map(t=>t.conceptEn)).size!==100)throw new Error('Template catalogue integrity check failed: expected 100 unique IDs, names and concepts.');
 // Shuffle the catalogue on each page load while keeping each template's own frame index stable.
 for(let i=templates.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[templates[i],templates[j]]=[templates[j],templates[i]];}
 let activeTemplate=templates[0];
@@ -609,6 +609,12 @@ function ensureTemplateBatchThrough(index){
 function resetPhotoShapeCatalogueToTen(){
  const root=$('photoShapeCollections');if(!root)return;root.innerHTML='';renderedPhotoShapeCount=0;renderPhotoShapeBatch();
 }
+// Minimize either catalogue back to its first ten visible options.
+document.querySelectorAll('#templateField,#photoShapeField').forEach(field=>field.addEventListener('toggle',()=>{
+ if(field.open)return;
+ if(field.id==='templateField')resetTemplateCatalogueToTen();
+ else resetPhotoShapeCatalogueToTen();
+}));
 function renderTemplateChoices(){
  const grid=$('templateGrid');if(!grid)return;renderedTemplateCount=0;
  if(!grid.dataset.bound){
@@ -928,6 +934,8 @@ function renderPhotoShapeBatch(){
 }
 // Roadmap shortcuts: each compact step scrolls to its matching editor control.
 document.querySelector('.creation-roadmap')?.addEventListener('click',async event=>{
+ const reviewLink=event.target.closest('[data-roadmap-target="previewHeading"]');
+ if(reviewLink){$('templateField').open=false;$('photoShapeField').open=false;resetTemplateCatalogueToTen();resetPhotoShapeCatalogueToTen();}
  const shareLink=event.target.closest('[data-roadmap-share]');
  if(shareLink){
   const shareUrl='https://greetings.ojilztag.com/';
@@ -963,7 +971,6 @@ function renderPhotoShapeCollections(){
   const button=event.target.closest('[data-photo-shape-index]');if(!button)return;
   const index=Number(button.dataset.photoShapeIndex);if(!Number.isInteger(index)||index<0||index>=PHOTO_FRAME_NAMES.length)return;
   selectedPhotoFrameIndex=index;selectedFrameVariation="template";selectedQuickPresetId=null;$("templateField").open=false;resetTemplateCatalogueToTen();
-  $("quickShapeGrid")?.querySelectorAll("[data-quick-shape]").forEach(item=>item.setAttribute("aria-pressed","false"));
   $("quickShapeGrid")?.querySelectorAll("[data-quick-shape]").forEach(item=>item.setAttribute("aria-pressed","false"));
   updatePhotoShapeSelection();drawCard();greetingCreatedTracked=false;
   returnToGreetingCardPreview();
@@ -1366,7 +1373,7 @@ function updateMessageChoices(){const sel=$('messageChoice');sel.innerHTML='<opt
 updateMessageChoices();
 const MESSAGE_LIMIT=160;
 function messageGraphemes(value){return window.Intl&&Intl.Segmenter?Array.from(new Intl.Segmenter('ml',{granularity:'grapheme'}).segment(value),x=>x.segment):Array.from(value)}
-function enforceMessageLimit(){const el=$('message'),parts=messageGraphemes(el.value);if(parts.length>MESSAGE_LIMIT)el.value=parts.slice(0,MESSAGE_LIMIT).join('');const count=messageGraphemes(el.value).length;$('messageCounter').textContent=count+' / '+MESSAGE_LIMIT+' characters · '+count+' / '+MESSAGE_LIMIT+' അക്ഷരങ്ങൾ';$('messageCounter').style.color=count>=MESSAGE_LIMIT?'#f0cf83':'#bdcec2';return el.value}
+function enforceMessageLimit(){const el=$('message'),parts=messageGraphemes(el.value);if(parts.length>MESSAGE_LIMIT)el.value=parts.slice(0,MESSAGE_LIMIT).join('');return el.value}
 enforceMessageLimit();
 $('messageChoice').addEventListener('change',()=>{if($('messageChoice').value)$('message').value=$('messageChoice').value;enforceMessageLimit();drawCard()});
 $('message').addEventListener('input',()=>{enforceMessageLimit();drawCard()});
