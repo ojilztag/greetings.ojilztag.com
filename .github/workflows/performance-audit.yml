@@ -23,6 +23,8 @@ jobs:
       matrix:
         profile: [mobile, desktop]
     steps:
+      - name: Check out repository configuration
+        uses: actions/checkout@v4
       - name: Run Lighthouse against production
         uses: treosh/lighthouse-ci-action@v12
         with:
