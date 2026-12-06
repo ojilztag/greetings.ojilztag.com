@@ -617,7 +617,7 @@ function renderTemplateChoices(){
   grid.addEventListener('click',event=>{
    const button=event.target.closest('[data-template-index]');if(!button)return;
    const index=Number(button.dataset.templateIndex);if(!Number.isInteger(index)||!templates[index])return;
-   activeTemplate=templates[index];selectedTemplateIndex=index;$('photoShapeField').open=false;
+   activeTemplate=templates[index];selectedTemplateIndex=index;
    // A new template restores its own photo-frame concept before refreshing the first ten shapes.
    resetPhotoShapeForTemplate();resetPhotoShapeCatalogueToTen();
    Object.assign(design,{name:activeTemplate.name,a:activeTemplate.bg,b:activeTemplate.bg2,gold:activeTemplate.accent});
@@ -887,7 +887,7 @@ function renderQuickShapePresets(){
  grid.innerHTML=QUICK_SHAPE_PRESETS.map(item=>'<button type="button" class="quick-shape-choice" data-quick-shape="'+item.id+'" aria-pressed="'+(selectedQuickPresetId===item.id?'true':'false')+'"><span class="quick-shape-glyph" data-shape="'+item.shape+'" aria-hidden="true"></span><span>'+item.name+'</span></button>').join('');
  grid.addEventListener("click",event=>{
   const button=event.target.closest("[data-quick-shape]");if(!button)return;
-  selectedQuickPresetId=button.dataset.quickShape;selectedPhotoFrameIndex=null;selectedFrameVariation="template";$("templateField").open=false;resetTemplateCatalogueToTen();
+  selectedQuickPresetId=button.dataset.quickShape;selectedPhotoFrameIndex=null;selectedFrameVariation="template";resetTemplateCatalogueToTen();
   grid.querySelectorAll("[data-quick-shape]").forEach(item=>item.setAttribute("aria-pressed",String(item.dataset.quickShape===selectedQuickPresetId)));
   updatePhotoShapeSelection();drawCard();greetingCreatedTracked=false;
   returnToGreetingCardPreview();
@@ -966,7 +966,7 @@ function renderPhotoShapeCollections(){
  root.addEventListener('click',event=>{
   const button=event.target.closest('[data-photo-shape-index]');if(!button)return;
   const index=Number(button.dataset.photoShapeIndex);if(!Number.isInteger(index)||index<0||index>=PHOTO_FRAME_NAMES.length)return;
-  selectedPhotoFrameIndex=index;selectedFrameVariation="template";selectedQuickPresetId=null;$("templateField").open=false;resetTemplateCatalogueToTen();
+  selectedPhotoFrameIndex=index;selectedFrameVariation="template";selectedQuickPresetId=null;resetTemplateCatalogueToTen();
   $("quickShapeGrid")?.querySelectorAll("[data-quick-shape]").forEach(item=>item.setAttribute("aria-pressed","false"));
   updatePhotoShapeSelection();drawCard();greetingCreatedTracked=false;
   returnToGreetingCardPreview();
