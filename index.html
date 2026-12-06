@@ -254,7 +254,7 @@ input[type=file]{padding:11px;background:#071d16;border:1px dashed #a68c51;color
 
 /* Mobile and narrow desktop-mode phones: prevent the two desktop columns being squeezed side-by-side. */
 @media (max-width:1100px){
- .shell{grid-template-columns:minmax(0,1fr)!important;width:min(760px,calc(100% - 24px))!important;gap:16px!important}
+ .shell{grid-template-columns:minmax(0,1fr)!important;width:min(760px,calc(100% - 24px))!important;gap:9px!important}
  .preview-section{position:static!important;grid-row:2}
  .card-wrap{width:min(100%,680px)!important}
  .section{min-width:0}
@@ -938,7 +938,7 @@ function updatePhotoShapeSelection(){
  const root=$("photoShapeCollections");
  if(root)root.querySelectorAll("[data-photo-shape-index]").forEach(button=>button.setAttribute("aria-pressed",String(selectedPhotoFrameIndex===Number(button.dataset.photoShapeIndex))));
  const status=$("photoShapeStatus");
- if(status){const selectedName=selectedQuickPresetId?(QUICK_SHAPE_PRESETS.find(item=>item.id===selectedQuickPresetId)?.name||"Quick Preset"):Number.isInteger(selectedPhotoFrameIndex)?PHOTO_FRAME_NAMES[selectedPhotoFrameIndex]||("Shape "+(selectedPhotoFrameIndex+1)):PHOTO_FRAME_NAMES[activeTemplate?.photoFrameIndex]||"Template Default";status.textContent="Selected Photo Shape · "+selectedName;const summary=$("photoShapeSelectedSummary");if(summary)summary.textContent="Selected: "+selectedName;}
+ if(status){const isCatalogueShape=Number.isInteger(selectedPhotoFrameIndex);const resolvedIndex=isCatalogueShape?selectedPhotoFrameIndex:activeTemplate?.photoFrameIndex;const selectedName=selectedQuickPresetId?(QUICK_SHAPE_PRESETS.find(item=>item.id===selectedQuickPresetId)?.name||"Quick Preset"):Number.isInteger(resolvedIndex)?PHOTO_FRAME_NAMES[resolvedIndex]||("Shape "+(resolvedIndex+1)):"Template Default";const selectedNumber=Number.isInteger(resolvedIndex)?String(resolvedIndex+1).padStart(2,"0"):null;const numberedName=selectedNumber?selectedNumber+" · "+selectedName:selectedName;status.textContent="Selected Photo Shape · "+numberedName;const summary=$("photoShapeSelectedSummary");if(summary)summary.textContent="Selected: "+numberedName;}
 }
 function resetPhotoShapeForTemplate(){
  // A new template owns its original photo concept and default frame.
