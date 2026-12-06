@@ -358,3 +358,10 @@ This section supersedes any earlier README wording that says choosing one catalo
 - Link-only share correction: `7d4856ff238137ad8f0472d34e83ac0d686b5091`.
 - Mobile particle and redraw scheduling: `6376208a782976d1ac6ccb18e1b2851e3d266c1e`.
 - Lighthouse workflow and profiles: `92c7aff95ae940aa549a7aa3484bac01de77e918` plus the mobile/desktop config commits.
+
+
+### Lighthouse workflow correction
+
+- The first audit attempt failed because the workflow did not check out the repository before reading its Lighthouse configuration files.
+- Commit `ab7de649e62c68e79b63f2d0da5b5aafbcb19d6a` adds the required `actions/checkout@v4` step before the Lighthouse action.
+- A fresh mobile + desktop audit was automatically queued for this corrected workflow. Use the latest “Website Performance Audit” run in GitHub Actions for the actual scores and downloadable reports.
