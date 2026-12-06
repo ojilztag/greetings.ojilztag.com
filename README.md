@@ -43,6 +43,33 @@ No catalogue, artwork, layout, photo-frame, upload, or backend redesign was part
 - Responsive mobile and desktop layout.
 - Admin interface and Google Apps Script-connected backend source.
 
+## 2A. Future development vision — Universal Digital Greetings Platform
+
+**This is the planned direction for development after the Christmas and New Year season. It is a future roadmap, not a description of features currently available in the MASTER FINAL website.**
+
+The long-term goal is to evolve the current greeting-card generator into one reusable **Universal Digital Greetings Platform** for celebrations, festivals, and personal occasions across Kerala. The existing Christmas and New Year project is intended to serve as the foundation for this later expansion.
+
+Planned greeting categories include:
+
+- **Kerala celebrations:** Vishu, Onam, Kerala Piravi, and other regional or community celebrations.
+- **Personal occasions:** Birthdays, wedding anniversaries, weddings, engagements, congratulations, thank-you messages, and other personal greetings.
+- **Hindu festivals and observances:** relevant festivals and celebration days, with suitable designs and greetings.
+- **Christian festivals and observances:** Christmas, Easter, Good Friday, and other relevant Christian celebrations.
+- **Muslim festivals and observances:** Eid al-Fitr, Eid al-Adha, Ramadan greetings, and other relevant occasions.
+
+The intended approach is to extend the same core greeting-card concept rather than build a separate generator for every occasion. Subject to future planning and approval, reusable capabilities may include:
+
+- A shared photo upload, crop, and positioning experience.
+- Personal names and custom greeting messages.
+- Occasion-specific template collections and photo-frame designs.
+- Malayalam and English greeting content, with other language support considered where appropriate.
+- A consistent card preview, image generation, sharing, and download experience.
+- Centralized category and template administration.
+
+Each festival or occasion should have its own appropriate visual identity and wording. Festival dates and observances should be maintained carefully because some follow lunar, regional, or community calendars.
+
+**Development boundary:** No new festival categories, templates, features, or code changes are included by this roadmap update. The current Christmas and New Year MASTER FINAL remains the approved baseline and should stay unchanged. After New Year, future work should begin on a separate feature branch, be tested against the master baseline, and be merged or deployed only after explicit approval.
+
 ## 3. Repository files
 
 | File / folder | Purpose |
