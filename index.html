@@ -1371,10 +1371,12 @@ const MESSAGE_LIMIT=160;
 function messageGraphemes(value){return window.Intl&&Intl.Segmenter?Array.from(new Intl.Segmenter('ml',{granularity:'grapheme'}).segment(value),x=>x.segment):Array.from(value)}
 function enforceMessageLimit(){const el=$('message'),parts=messageGraphemes(el.value);if(parts.length>MESSAGE_LIMIT)el.value=parts.slice(0,MESSAGE_LIMIT).join('');return el.value}
 enforceMessageLimit();
-$('messageChoice').addEventListener('change',()=>{if($('messageChoice').value)$('message').value=$('messageChoice').value;enforceMessageLimit();drawCard()});
-$('message').addEventListener('input',()=>{enforceMessageLimit();drawCard()});
-$('recipientName').addEventListener('input',drawCard);
-$('senderName').addEventListener('input',drawCard);
+let scheduledCardDraw=0;
+function scheduleCardDraw(){if(scheduledCardDraw)return;scheduledCardDraw=requestAnimationFrame(()=>{scheduledCardDraw=0;drawCard()})}
+$('messageChoice').addEventListener('change',()=>{if($('messageChoice').value)$('message').value=$('messageChoice').value;enforceMessageLimit();scheduleCardDraw();greetingCreatedTracked=false});
+$('message').addEventListener('input',()=>{enforceMessageLimit();scheduleCardDraw();greetingCreatedTracked=false});
+$('recipientName').addEventListener('input',()=>{scheduleCardDraw();greetingCreatedTracked=false});
+$('senderName').addEventListener('input',()=>{scheduleCardDraw();greetingCreatedTracked=false});
 function normalisePhone(v){let n=String(v||'').replace(/[^0-9]/g,'');if(n.length===10)n='91'+n;if(n.length<10||n.length>15)return '';return n}
 $('share').onclick=async()=>{
  if(!greetingRenderReady||greetingGenerationBusy)return;
@@ -1440,12 +1442,9 @@ $('tryAnotherTemplateShape').onclick=()=>{
 
 // Background music and all related playback controls have been removed.
 const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!reduceMotion){for(let i=0;i<18;i++){const f=document.createElement('span');f.className='flake';f.textContent=i%5?'❄':'✦';f.style.left=Math.random()*100+'%';f.style.animationDuration=(14+Math.random()*14)+'s';f.style.animationDelay=(-Math.random()*20)+'s';f.style.fontSize=(8+Math.random()*12)+'px';$('snow').append(f)}}
+if(!reduceMotion){const flakeCount=window.matchMedia('(max-width:600px)').matches?8:18;for(let i=0;i<flakeCount;i++){const f=document.createElement('span');f.className='flake';f.textContent=i%5?'❄':'✦';f.style.left=Math.random()*100+'%';f.style.animationDuration=(14+Math.random()*14)+'s';f.style.animationDelay=(-Math.random()*20)+'s';f.style.fontSize=(8+Math.random()*12)+'px';$('snow').append(f)}}
 trackEvent('page_view');
 if(new URLSearchParams(location.search).get('ref')==='share')trackEvent('referral_visit',{channel:'share-link'});
-$('recipientName').addEventListener('input',()=>greetingCreatedTracked=false);
-$('senderName').addEventListener('input',()=>greetingCreatedTracked=false);
-$('message').addEventListener('input',()=>greetingCreatedTracked=false);
 drawCard();
 if(document.fonts&&document.fonts.ready){Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,1200))]).then(finishInitialLoad)}else finishInitialLoad();
 
