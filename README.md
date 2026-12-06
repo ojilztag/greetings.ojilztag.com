@@ -249,3 +249,41 @@ The `backup/stable-2026-12-06` branch and ZIP preserve the Git repository snapsh
 ### Recovery
 
 Use the [6 December 2026 backup branch](https://github.com/ojilztag/greetings.ojilztag.com/tree/backup/stable-2026-12-06) or its [ZIP archive](https://github.com/ojilztag/greetings.ojilztag.com/archive/refs/heads/backup/stable-2026-12-06.zip) to recover the exact snapshot. Review the intended recovery point before restoring; do not force-push the backup branch or overwrite newer approved work without explicit owner authorization.
+
+
+## Latest owner-requested correction — selection visibility and catalogue reset (6 December 2026, 03:33 IST)
+
+This section supersedes any earlier README wording that says choosing one catalogue closes the other. The current owner requirement is that **both Template and Photo Shape sections remain visible/open when the visitor has opened both**.
+
+### Exact interaction contract
+
+- Template and Photo Shape catalogues each load 10 items initially. Each Load More action appends the next 10 entries.
+- If 75 (or any number above 10) Template entries have been loaded and the visitor explicitly selects a Photo Shape, reset the Template catalogue's pagination to the first 10 entries.
+- If 75 (or any number above 10) Photo Shape entries have been loaded and the visitor explicitly selects a Template, reset the Photo Shape catalogue's pagination to the first 10 entries.
+- This reset changes only the visible pagination. It must not clear or change the selected item.
+- If the selected item is outside the first 10, keep that selected item visibly pinned alongside the first 10. It must not disappear, become hidden, or look unselected.
+- Do not close or hide the other catalogue when a selection is made. If both selection sections are open, they must remain open after switching between Template and Shape.
+- Template selection must keep the selected Template and update the Template's own default photo-frame concept. Shape selection must keep the selected Shape and preserve the selected Template.
+- Review / Preview navigation and returning from Preview must preserve both catalogues' current loaded counts and selections. It must not reset pagination.
+- Merely opening, closing, or minimizing either accordion must not reset its pagination. Only an explicit selection in the opposite catalogue triggers the cross-catalogue pagination reset.
+- Load More after a reset must append without duplicating the pinned selected item.
+- Keep these rules symmetrical across the Template and Photo Shape catalogues. Do not independently alter one side.
+
+### Latest source correction and verification
+
+- Commit `2d68556bc67ff66d7f7bcad746d3d5a31696cf7a` removes the three selection-handler statements that were automatically closing the other catalogue.
+- Source checks on `main` confirmed:
+  - Template selection no longer closes the Photo Shape section.
+  - Quick Shape selection no longer closes the Template section.
+  - Full Photo Shape catalogue selection no longer closes the Template section.
+- The cross-catalogue pagination reset and selected-item pinning logic remains in place.
+- Review navigation remains a collapse-only action and does not reset catalogue pagination.
+- GitHub Actions run for commit `2d68556bc67ff66d7f7bcad746d3d5a31696cf7a` was queued when this history entry was prepared. Check the workflow run before claiming deployment completion.
+- **Physical-device verification still required:** test both sections open together on mobile, select a shape after loading 75 templates, select a template after loading 75 shapes, verify pinned selection, Load More duplicate prevention, and Review / Preview round-trip behavior.
+
+### Current recovery snapshot
+
+- **Backup branch:** [backup/stable-2026-12-06-selection-fix](https://github.com/ojilztag/greetings.ojilztag.com/tree/backup/stable-2026-12-06-selection-fix)
+- **Snapshot commit:** `2d68556bc67ff66d7f7bcad746d3d5a31696cf7a`
+- **ZIP archive:** [Download the selection-fix source snapshot](https://github.com/ojilztag/greetings.ojilztag.com/archive/refs/heads/backup/stable-2026-12-06-selection-fix.zip)
+- This is a repository-source backup only. It does not include live Google Drive uploads, Google Sheets records, Apps Script secrets/properties, or Apps Script deployment configuration.
