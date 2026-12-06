@@ -1471,6 +1471,18 @@ $('message').addEventListener('input',()=>{enforceMessageLimit();scheduleCardDra
 $('recipientName').addEventListener('input',()=>{scheduleCardDraw();greetingCreatedTracked=false});
 $('senderName').addEventListener('input',()=>{scheduleCardDraw();greetingCreatedTracked=false});
 function normalisePhone(v){let n=String(v||'').replace(/[^0-9]/g,'');if(n.length===10)n='91'+n;if(n.length<10||n.length>15)return '';return n}
+function downloadGreetingImage(blob,filename){
+ return new Promise((resolve,reject)=>{
+  try{
+   if(!(blob instanceof Blob)||!blob.size)throw new Error('Greeting card image is empty.');
+   const url=URL.createObjectURL(blob),link=document.createElement('a');
+   link.href=url;link.download=filename||'CHRISTMAS_GREETING.png';link.style.display='none';
+   document.body.appendChild(link);link.click();link.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),30000);
+   resolve(true);
+  }catch(error){reject(error)}
+ });
+}
 $('share').onclick=async()=>{
  if(!greetingRenderReady||greetingGenerationBusy)return;
  try{
@@ -1488,7 +1500,7 @@ $('share').onclick=async()=>{
    trackEvent('share_completed',{channel:'native-image-share'});
    setStatus('mainStatus','✓ Greeting card image shared.');
   }else{
-   await downloadCard();
+   await downloadGreetingImage(blob,file.name);
    trackEvent('download',{channel:'image-share-fallback'});
    setStatus('mainStatus','Image sharing is unavailable on this device/browser. Your greeting card image has been downloaded. Please attach the downloaded image in WhatsApp and share this link: '+shareUrl);
   }
@@ -1497,7 +1509,7 @@ $('share').onclick=async()=>{
    trackEvent('share_cancelled',{channel:'native-image-share'});
   }else{
    try{
-    await downloadCard();
+    await downloadGreetingImage(blob,file.name);
     trackEvent('download',{channel:'image-share-error-fallback'});
     setStatus('mainStatus','Direct sharing did not work. Your greeting card image has been downloaded. Please attach it in WhatsApp and share this link: https://greetings.ojilztag.com/');
    }catch(downloadError){
