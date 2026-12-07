@@ -776,9 +776,9 @@ async function uploadOriginalPhotoToDrive(){
  if(photoOriginalUploadPromise)return photoOriginalUploadPromise;
  const file=originalFile,base=photoDriveBase();
  photoOriginalUploadPromise=(async()=>{
-  // Preserve the uploaded original exactly: no resize, recompression or format conversion.
-  const originalBase64=await dataUrl(file);
-  const result=await sendDriveAction({...base,action:'upload_original',originalBase64,originalType:file.type});
+  const uploadPhoto=await compressPhotoForDrive(file);
+  const originalBase64=await dataUrl(uploadPhoto);
+  const result=await sendDriveAction({...base,action:'upload_original',originalBase64,originalType:'image/jpeg'});
   if(!result.photoFileId)throw new Error('Drive did not confirm the full photo file.');
   photoOriginalDriveSaved=true;trackEvent('photo_upload_succeeded',{channel:'drive'});return true;
  })().catch(error=>{photoOriginalDriveSaved=false;trackEvent('photo_upload_failed',{channel:'drive'});throw error}).finally(()=>{photoOriginalUploadPromise=null});
