@@ -1627,6 +1627,7 @@ if(document.fonts&&document.fonts.ready){Promise.race([document.fonts.ready,new 
 #photoShapeField .quick-shape-count{flex:0 1 auto;max-width:34%;white-space:normal;text-align:right;line-height:1.25}
 </style><style id="selected-catalogue-summary">.catalogue-accordion>summary>span:first-child{display:block;min-width:0}.photo-shape-field .catalogue-selected{display:none!important}.photo-shape-field #photoShapeStatus{display:block!important;width:fit-content;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;line-height:1.35;padding:10px 12px;margin:12px auto 0;text-align:center}</style>
 
+<script>
 /* OJILZTAG Universal Platform — frontend/backend separation.
    Current provider: existing Apps Script endpoint. Future migration: change provider
    configuration to a REST API without changing the card editor or rendering engine. */
@@ -1692,4 +1693,5 @@ function refreshUniversalMessages(){
 $('occasion').addEventListener('change',refreshUniversalMessages);
 refreshUniversalMessages();
 
+</script>
 </body></html>
