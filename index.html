@@ -716,8 +716,9 @@ async function openPhotoCrop(file){
 }
 function dataUrl(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(blob)})}
 async function compressPhotoForDrive(file){
- // Preserve an uploaded JPEG byte-for-byte whenever it already meets the backend's 6 MB limit.
- if(file.type==='image/jpeg' && file.size<=6*1024*1024)return file;
+ // Compress every uploaded image to a practical Drive size while preserving aspect ratio.
+ const targetBytes=1024*1024; // Aim for 500 KB–1 MB; never enlarge a smaller image.
+ if(file.size<=500*1024 && file.type==='image/jpeg')return file;
  const objectUrl=URL.createObjectURL(file);
  try{
   const img=new Image();img.src=objectUrl;
@@ -727,7 +728,11 @@ async function compressPhotoForDrive(file){
   const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{alpha:false});
   if(!ctx)throw new Error('Photo compression is unavailable in this browser.');
   let best=null;
-  const attempts=[{scale:1,quality:.94},{scale:1,quality:.90},{scale:1,quality:.86},{scale:.9,quality:.88},{scale:.8,quality:.86},{scale:.7,quality:.84}];
+  const attempts=[
+   {scale:1,quality:.90},{scale:1,quality:.86},{scale:1,quality:.82},
+   {scale:.9,quality:.88},{scale:.8,quality:.86},{scale:.7,quality:.84},
+   {scale:.6,quality:.82},{scale:.5,quality:.80},{scale:.4,quality:.78}
+  ];
   for(const attempt of attempts){
    canvas.width=Math.max(1,Math.round(img.naturalWidth*attempt.scale));
    canvas.height=Math.max(1,Math.round(img.naturalHeight*attempt.scale));
@@ -736,7 +741,7 @@ async function compressPhotoForDrive(file){
    ctx.drawImage(img,0,0,canvas.width,canvas.height);
    const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Photo compression failed.')),'image/jpeg',attempt.quality));
    if(!best||blob.size<best.size)best=blob;
-   if(blob.size<=6*1024*1024)return blob;
+   if(blob.size<=targetBytes)return blob;
   }
   if(best&&best.size<=6*1024*1024)return best;
   throw new Error('Photo is too large to store safely. Please choose a smaller image.');
