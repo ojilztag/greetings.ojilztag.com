@@ -279,6 +279,7 @@ input[type=file]{padding:11px;background:#071d16;border:1px dashed #a68c51;color
  <h1 class="hero" id="heroHeading">Merry Christmas &amp; Happy New Year</h1>
  <p class="intro" id="heroIntro">Create a beautiful, personalised Christmas &amp; New Year greeting card for free. Choose from 100+ free templates, add your favourite photo, write a heartfelt message and personalise it with your signature. Preview instantly, then share the greeting-card website link with your loved ones.</p>
  
+ <div style="margin:20px auto 0;display:flex;justify-content:center"><a href="/platform.html" style="display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border:1px solid #e9c879;border-radius:999px;background:rgba(233,200,121,.10);color:#f5e6bb;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.04em">✦ EXPLORE ALL OCCASIONS · DIGITAL GREETINGS</a></div>
 </header>
 <main class="shell">
  <section class="section preview-section">
@@ -715,8 +716,8 @@ async function openPhotoCrop(file){
 }
 function dataUrl(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(blob)})}
 async function compressPhotoForDrive(file){
- // Compress every uploaded image to a practical Drive size while preserving aspect ratio.
- const targetBytes=1024*1024; // Aim for 500 KB–1 MB; never enlarge a smaller image.
+ // Target <= 1 MB for Drive uploads; preserve aspect ratio and never enlarge small JPEGs.
+ const targetBytes=1024*1024;
  if(file.size<=500*1024 && file.type==='image/jpeg')return file;
  const objectUrl=URL.createObjectURL(file);
  try{
@@ -729,8 +730,9 @@ async function compressPhotoForDrive(file){
   let best=null;
   const attempts=[
    {scale:1,quality:.90},{scale:1,quality:.86},{scale:1,quality:.82},
-   {scale:.9,quality:.88},{scale:.8,quality:.86},{scale:.7,quality:.84},
-   {scale:.6,quality:.82},{scale:.5,quality:.80},{scale:.4,quality:.78}
+   {scale:.9,quality:.86},{scale:.8,quality:.84},{scale:.7,quality:.82},
+   {scale:.6,quality:.80},{scale:.5,quality:.78},{scale:.4,quality:.76},
+   {scale:.32,quality:.74},{scale:.25,quality:.72}
   ];
   for(const attempt of attempts){
    canvas.width=Math.max(1,Math.round(img.naturalWidth*attempt.scale));
@@ -742,8 +744,8 @@ async function compressPhotoForDrive(file){
    if(!best||blob.size<best.size)best=blob;
    if(blob.size<=targetBytes)return blob;
   }
-  if(best&&best.size<=6*1024*1024)return best;
-  throw new Error('Photo is too large to store safely. Please choose a smaller image.');
+  if(best&&best.size<=targetBytes)return best;
+  throw new Error('ഈ ഫോട്ടോ 1 MB-ൽ താഴെയാക്കാൻ കഴിഞ്ഞില്ല. ദയവായി മറ്റൊരു ചെറിയ ഫോട്ടോ തിരഞ്ഞെടുക്കുക.');
  }finally{URL.revokeObjectURL(objectUrl)}
 }
 function blobOf(c,type='image/png'){return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(new Error('Could not export image')),type,.94))}
