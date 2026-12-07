@@ -766,15 +766,23 @@ async function openPhotoCrop(file){
  });
 }
 function dataUrl(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(blob)})}
+function decodeImageForBrowser(img,src){
+ return new Promise((resolve,reject)=>{
+  let settled=false;
+  const done=()=>{if(settled)return;settled=true;img.onload=null;img.onerror=null;if(img.naturalWidth&&img.naturalHeight)resolve(img);else reject(new Error('Photo dimensions are unavailable.'))};
+  const fail=()=>{if(settled)return;settled=true;img.onload=null;img.onerror=null;reject(new Error('Photo could not be opened. Please choose another image.'))};
+  img.onload=done;img.onerror=fail;img.src=src;
+  if(img.complete&&img.naturalWidth)done();
+  if(typeof img.decode==='function')img.decode().then(done).catch(()=>{if(img.complete&&img.naturalWidth)done()});
+ });
+}
 async function compressPhotoForDrive(file){
  // Target <= 1 MB for Drive uploads; preserve aspect ratio and never enlarge small JPEGs.
  const targetBytes=1024*1024;
  if(file.size<=500*1024 && file.type==='image/jpeg')return file;
  const objectUrl=URL.createObjectURL(file);
  try{
-  const img=new Image();img.src=objectUrl;
-  if(typeof img.decode==='function')await img.decode();
-  else await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('Photo could not be decoded for upload.'))});
+  const img=new Image();await decodeImageForBrowser(img,objectUrl);
   if(!img.naturalWidth||!img.naturalHeight)throw new Error('Photo dimensions are unavailable.');
   const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{alpha:false});
   if(!ctx)throw new Error('Photo compression is unavailable in this browser.');
@@ -849,9 +857,7 @@ async function loadPhoto(file){
  trackEvent('photo_selected',{channel:file.type});
  const objectUrl=URL.createObjectURL(file);
  try{
-  const decoded=new Image();decoded.src=objectUrl;
-  if(typeof decoded.decode==='function')await decoded.decode();
-  else await new Promise((resolve,reject)=>{decoded.onload=resolve;decoded.onerror=()=>reject(new Error('Image could not be decoded.'))});
+  const decoded=new Image();await decodeImageForBrowser(decoded,objectUrl);
   if(!decoded.complete||!decoded.naturalWidth||!decoded.naturalHeight)throw new Error('Image load did not finish.');
   photo=decoded;setStatus('photoStatus','Loading photo editor…');await openPhotoCrop(file);drawCard();
   setStatus('photoStatus','Photo ready. Adjust the crop and press Apply to continue.');
@@ -1925,6 +1931,49 @@ body.editor-mode .snow{display:block}
  .legacy-landing .step{padding:15px}
  .legacy-landing .promise{padding:22px}
  .legacy-landing .section{padding:42px 0}
+}
+</style>
+<style id="universal-structure-photo-fixes">
+/* Prevent generator's circular .step badge styles from leaking into the legacy explainer cards. */
+.legacy-landing .steps{display:grid!important;align-items:stretch;grid-auto-rows:1fr}
+.legacy-landing .steps>.step{
+ display:block!important;position:relative!important;float:none!important;
+ width:auto!important;min-width:0!important;max-width:none!important;
+ height:auto!important;min-height:150px!important;max-height:none!important;
+ flex:none!important;place-items:initial!important;
+ margin:0!important;padding:20px!important;
+ border:1px solid #e7e1d6!important;border-radius:14px!important;
+ background:#fff!important;color:#152238!important;
+ overflow:visible!important;white-space:normal!important;
+}
+.legacy-landing .step .step-num{
+ display:block!important;position:static!important;
+ width:auto!important;height:auto!important;min-width:0!important;
+ margin:0 0 12px!important;padding:0!important;
+ border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+ color:#bd944e!important;font:700 28px/1.1 "Playfair Display",Georgia,serif!important;
+}
+.legacy-landing .step h3{display:block!important;position:static!important;margin:0 0 8px!important;color:#152238!important;font:700 14px/1.35 "DM Sans",sans-serif!important}
+.legacy-landing .step p{display:block!important;position:static!important;margin:0!important;color:#68758a!important;font:400 12px/1.65 "DM Sans",sans-serif!important}
+.legacy-landing .how{position:relative;isolation:isolate;overflow:visible}
+.legacy-landing #about{position:relative;isolation:isolate;clear:both}
+@media(max-width:800px){.legacy-landing .steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}.legacy-landing .steps>.step{min-height:165px!important}}
+@media(max-width:420px){.legacy-landing .steps{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.legacy-landing .steps>.step{min-height:180px!important;padding:14px!important}.legacy-landing .step .step-num{font-size:25px!important}.legacy-landing .step h3{font-size:12px!important}.legacy-landing .step p{font-size:11px!important;line-height:1.55!important}}
+/* Stable crop dialog sizing on narrow Android screens. */
+#cropModal{z-index:1000;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain}
+#cropModal .modal-box{width:min(490px,calc(100vw - 20px));max-width:100%;max-height:calc(100dvh - 20px);overflow-y:auto;box-sizing:border-box;padding:14px}
+#cropStage{width:min(100%,420px);max-width:100%;min-width:0;margin:12px auto;overflow:hidden;box-sizing:border-box;touch-action:none}
+#cropStage .cropper-container{max-width:100%;max-height:100%}
+#cropStage .cropper-canvas img{max-width:none!important}
+#cropModal .crop-controls{gap:8px;flex-wrap:wrap}
+#cropModal .crop-controls .btn{min-width:0;flex:1 1 auto}
+#cropModal .modal-actions{position:sticky;bottom:0;padding-top:8px;background:#0b2c20}
+@media(max-width:420px){
+ #cropModal{align-items:flex-start;padding:10px 6px}
+ #cropModal .modal-box{width:calc(100vw - 12px);max-height:calc(100dvh - 20px);padding:12px}
+ #cropStage{max-height:44dvh}
+ #cropModal .modal-actions{grid-template-columns:1fr 1fr}
 }
 </style>
 </body></html>
