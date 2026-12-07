@@ -270,7 +270,21 @@ input[type=file]{padding:11px;background:#071d16;border:1px dashed #a68c51;color
 </head>
 <body>
 
-<div id="occasionLanding" class="legacy-landing"><section class="hero"><div class="wrap hero-grid"><div><div class="brand-kicker">A LITTLE THOUGHT. A LASTING MEMORY.</div><h1 class="main-brand-heading"><span>OJILZTAG.COM</span><em>DIGITAL GREETINGS</em></h1><p>Create beautiful digital greeting cards for the people who matter. Choose an occasion, add a personal photo and message, and share your wishes in just a few steps.</p><div class="hero-actions"><a class="btn btn-dark" href="#occasions">Explore occasions&nbsp; →</a><a class="btn btn-light" href="/">Open Christmas &amp; New Year cards</a></div></div><div class="hero-art" aria-label="Decorative greeting card preview"><div class="art-card art-one"><span class="art-small">A special wish for you</span><strong>Make a<br>Wish</strong><span class="art-foot">With love, always</span></div><div class="art-card art-two"><span class="art-small">Celebrate the moment</span><strong>Happy<br>Day</strong><span class="art-foot">A memory to keep</span></div><div class="art-stamp">MADE<br>WITH<br>LOVE ✦</div></div></div></section>
+<div id="occasionLanding" class="legacy-landing">
+<header class="digital-greetings-header">
+  <div class="wrap digital-greetings-header-inner">
+    <a class="digital-greetings-logo" href="/platform.html" aria-label="OJILZTAG.COM Digital Greetings">
+      <span class="digital-greetings-logo-main">OJILZTAG.COM</span>
+      <span class="digital-greetings-logo-sub">DIGITAL GREETINGS</span>
+    </a>
+    <nav class="digital-greetings-nav" aria-label="Main navigation">
+      <a href="#occasions">Occasions</a>
+      <a href="#how">How it works</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="digital-greetings-nav-cta" href="/">Create a greeting</a>
+  </div>
+</header><section class="hero"><div class="wrap hero-grid"><div><div class="brand-kicker">A LITTLE THOUGHT. A LASTING MEMORY.</div><h1 class="hero-main-heading">Make every moment <em>feel special.</em></h1><p>Create beautiful digital greeting cards for the people who matter. Choose an occasion, add a personal photo and message, and share your wishes in just a few steps.</p><div class="hero-actions"><a class="btn btn-dark" href="#occasions">Explore occasions&nbsp; →</a><a class="btn btn-light" href="/">Open Christmas &amp; New Year cards</a></div></div><div class="hero-art" aria-label="Decorative greeting card preview"><div class="art-card art-one"><span class="art-small">A special wish for you</span><strong>Make a<br>Wish</strong><span class="art-foot">With love, always</span></div><div class="art-card art-two"><span class="art-small">Celebrate the moment</span><strong>Happy<br>Day</strong><span class="art-foot">A memory to keep</span></div><div class="art-stamp">MADE<br>WITH<br>LOVE ✦</div></div></div></section>
 <section class="section" id="occasions"><div class="wrap"><div class="section-head"><div><div class="section-kicker">Find the perfect card</div><h2>Celebrate every occasion</h2><p class="section-desc">From everyday milestones to beautiful festivals, discover a growing collection of personalised greetings.</p></div><input class="search" id="search" type="search" placeholder="Search an occasion…" aria-label="Search occasions"></div><div class="filters" id="filters"><button class="filter active" data-filter="all">All occasions</button><button class="filter" data-filter="personal">Personal</button><button class="filter" data-filter="festivals">Festivals</button><button class="filter" data-filter="milestones">Milestones</button><button class="filter" data-filter="kerala">Kerala</button><button class="filter" data-filter="hindu">Hindu</button><button class="filter" data-filter="christian">Christian</button><button class="filter" data-filter="muslim">Muslim</button></div><div class="categories" id="categories">
 <article class="category" data-name="Birthday" data-group="personal"><div class="category-art cat-birthday"><span class="category-symbol">🎂</span></div><div class="category-info"><div class="category-title"><h3>Birthday</h3><span class="status">Create now</span></div><p>Personal photo cards for their special day.</p><a class="category-link" href="#how">Create a card →</a></div></article>
 <article class="category" data-name="Anniversary" data-group="personal"><div class="category-art cat-anniversary"><span class="category-symbol">💐</span></div><div class="category-info"><div class="category-title"><h3>Anniversary</h3><span class="status">Create now</span></div><p>Celebrate love, memories and togetherness.</p><a class="category-link" href="#how">Create a card →</a></div></article>
@@ -2000,6 +2014,69 @@ body.editor-mode .snow{display:block}
 @media(max-width:420px){
  .legacy-landing .main-brand-heading{font-size:clamp(31px,8.8vw,42px)!important;gap:7px!important;margin:18px 0 20px!important}
  .legacy-landing .main-brand-heading em{font-size:.57em!important}
+}
+</style>
+<style id="digital-greetings-brand-header">
+.legacy-landing .digital-greetings-header{
+ display:block!important;position:relative!important;z-index:10!important;
+ width:100%!important;min-height:108px!important;margin:0!important;padding:18px 0!important;
+ background:#fff!important;border:0!important;border-bottom:1px solid #e5e8ed!important;
+ box-shadow:0 3px 16px rgba(20,36,58,.06)!important;
+}
+.legacy-landing .digital-greetings-header-inner{
+ width:min(1180px,calc(100% - 40px))!important;min-height:72px!important;
+ margin:0 auto!important;padding:0!important;display:flex!important;
+ flex-direction:row!important;align-items:center!important;justify-content:space-between!important;
+ gap:20px!important;
+}
+.legacy-landing .digital-greetings-logo{
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ flex:0 1 auto!important;min-width:0!important;padding:0!important;margin:0!important;
+ color:#17263c!important;text-decoration:none!important;line-height:1!important;
+}
+.legacy-landing .digital-greetings-logo-main{
+ display:block!important;color:#17263c!important;-webkit-text-fill-color:#17263c!important;
+ font:900 clamp(25px,4vw,36px)/1.05 "DM Sans",Arial,sans-serif!important;
+ letter-spacing:.015em!important;white-space:nowrap!important;
+}
+.legacy-landing .digital-greetings-logo-sub{
+ display:block!important;margin-top:6px!important;
+ color:#a17b3e!important;-webkit-text-fill-color:#a17b3e!important;
+ font:800 10px/1.4 "DM Sans",Arial,sans-serif!important;
+ letter-spacing:.24em!important;text-transform:uppercase!important;
+}
+.legacy-landing .digital-greetings-nav{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ gap:clamp(12px,2vw,25px)!important;flex-wrap:wrap!important;
+}
+.legacy-landing .digital-greetings-nav a{
+ color:#526074!important;font:600 13px/1.4 "DM Sans",Arial,sans-serif!important;
+ text-decoration:none!important;
+}
+.legacy-landing .digital-greetings-nav-cta{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:44px!important;padding:11px 17px!important;border-radius:999px!important;
+ background:#17263c!important;color:#fff!important;
+ font:800 12px/1.3 "DM Sans",Arial,sans-serif!important;text-decoration:none!important;
+ white-space:nowrap!important;
+}
+.legacy-landing .hero-main-heading{
+ display:block!important;margin:18px 0!important;padding:0!important;
+ color:#17263c!important;background:none!important;
+ font:700 clamp(42px,6vw,70px)/1.04 "Playfair Display",Georgia,serif!important;
+ letter-spacing:-.035em!important;-webkit-text-fill-color:#17263c!important;
+}
+.legacy-landing .hero-main-heading em{
+ color:#b1843d!important;-webkit-text-fill-color:#b1843d!important;font-style:normal!important;
+}
+@media(max-width:700px){
+ .legacy-landing .digital-greetings-header{min-height:84px!important;padding:13px 0!important}
+ .legacy-landing .digital-greetings-header-inner{width:calc(100% - 32px)!important;min-height:58px!important;gap:8px!important}
+ .legacy-landing .digital-greetings-logo-main{font-size:clamp(23px,6.5vw,30px)!important}
+ .legacy-landing .digital-greetings-logo-sub{font-size:9px!important;letter-spacing:.2em!important;margin-top:5px!important}
+ .legacy-landing .digital-greetings-nav{display:none!important}
+ .legacy-landing .digital-greetings-nav-cta{min-height:38px!important;padding:9px 11px!important;font-size:10px!important}
+ .legacy-landing .hero-main-heading{font-size:clamp(38px,10vw,48px)!important}
 }
 </style>
 </body></html>
