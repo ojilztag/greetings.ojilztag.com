@@ -309,6 +309,44 @@ input[type=file]{padding:11px;background:#071d16;border:1px dashed #a68c51;color
  #occasionLanding .premium-categories .category-link{font-size:9px}
 }
 </style>
+
+<style id="clean-universal-editor">
+/* Universal editor is intentionally neutral; the occasion artwork belongs on the greeting card itself. */
+body.editor-mode{background:#f6f7f8!important;color:#202b3b!important}
+body.editor-mode .snow{display:none!important}
+body.editor-mode .site{display:block!important;min-height:100vh;background:#f6f7f8!important;color:#202b3b!important;padding-bottom:32px}
+body.editor-mode .top{max-width:1180px;margin:0 auto;padding:18px 22px 12px;text-align:left;background:#f6f7f8!important}
+body.editor-mode .back-occasions{margin:0 0 16px;padding:9px 14px;border:1px solid #dce1e7;background:#fff;color:#344256;box-shadow:0 2px 7px #17263c0a}
+body.editor-mode .eyebrow{color:#9b7b43;letter-spacing:.16em;font-size:10px}
+body.editor-mode .site-logo{display:none!important}
+body.editor-mode .hero{display:none!important}
+body.editor-mode .intro{max-width:none;margin:0;color:#647184;font-size:13px;line-height:1.65;text-align:left}
+body.editor-mode .shell{width:min(1180px,calc(100% - 32px));margin:8px auto 28px;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:18px;align-items:start}
+body.editor-mode .section{padding:20px;border:1px solid #e3e7ec;border-radius:16px;background:#fff!important;color:#253247!important;box-shadow:0 5px 22px #1a2b4308}
+body.editor-mode .field{border-color:#e8ebef!important;background:#fff!important;color:#263449!important}
+body.editor-mode .field label,body.editor-mode .preview-head h2{color:#253247!important}
+body.editor-mode .help,body.editor-mode .preview-head p{color:#718096!important}
+body.editor-mode .input,body.editor-mode input,body.editor-mode textarea,body.editor-mode select{background:#fff!important;color:#243247!important;border:1px solid #d9e0e8!important;box-shadow:none!important}
+body.editor-mode input[type=file]{background:#f8fafc!important;color:#344256!important;border:1px dashed #b9c4d1!important}
+body.editor-mode input[type=file]::file-selector-button{background:#243b53!important;color:#fff!important}
+body.editor-mode .status{background:#f1f7f3!important;color:#315b43!important;border:1px solid #d5e8da!important;box-shadow:none!important}
+body.editor-mode .preview-section{position:sticky;top:12px}
+body.editor-mode .card-wrap{background:#f4f6f8!important;border:1px solid #e1e6ec!important;border-radius:14px;padding:12px}
+body.editor-mode .footer{background:#f6f7f8!important;color:#788596!important}
+body.editor-mode .footer-tagline,body.editor-mode .footer-tagline-secondary{color:#788596!important}
+body.editor-mode .region-style-field .editor-help{margin:7px 0 0;color:#718096;font-size:11px;line-height:1.55}
+@media(max-width:850px){
+ body.editor-mode .top{padding:14px 14px 8px}
+ body.editor-mode .shell{width:calc(100% - 24px);grid-template-columns:1fr;gap:12px}
+ body.editor-mode .preview-section{position:static;grid-row:1}
+ body.editor-mode .shell>.section:not(.preview-section){grid-row:2}
+}
+@media(max-width:560px){
+ body.editor-mode .section{padding:13px;border-radius:13px}
+ body.editor-mode .top{padding:12px 12px 6px}
+ body.editor-mode .back-occasions{margin-bottom:12px}
+}
+</style>
 </head>
 <body>
 
@@ -470,6 +508,12 @@ input[type=file]{padding:11px;background:#071d16;border:1px dashed #a68c51;color
     </optgroup>
    </select>
   </div>
+  <div class="field region-style-field"><label for="greetingRegion">Design Region / Style <span class="ml" lang="ml">· പ്രദേശവും ശൈലിയും</span></label>
+   <select class="input" id="greetingRegion" aria-label="Choose regional design style">
+    <option value="auto">Choose automatically by occasion</option>
+    <option value="kerala">Kerala</option><option value="south-india">South India</option><option value="north-india">North India</option><option value="india">India – General</option><option value="middle-east">Middle East</option><option value="europe">Europe</option><option value="global">Global / Contemporary</option>
+   </select><p class="editor-help">Regional styling will guide the background, colour palette and cultural details of the selected greeting.</p>
+  </div>
   <div class="field"><label for="messageChoice">Choose Your Message <span class="ml" lang="ml">· സന്ദേശം തിരഞ്ഞെടുക്കുക</span></label>
    <select id="messageChoice"><option value="">Select a greeting · ആശംസ തിരഞ്ഞെടുക്കുക</option></select>
   </div>
@@ -486,6 +530,59 @@ input[type=file]{padding:11px;background:#071d16;border:1px dashed #a68c51;color
 
 </div>
 
+
+<script id="occasion-region-context">
+(()=>{
+ const occasion=document.getElementById('occasion');
+ const region=document.getElementById('greetingRegion');
+ const heading=document.getElementById('heroHeading');
+ const intro=document.getElementById('heroIntro');
+ if(!occasion||!region||region.dataset.bound)return;
+ region.dataset.bound='true';
+ const titles={
+  birthday:['Birthday Wishes','Create a personal birthday card with your photo, message and preferred design.'],
+  anniversary:['Love & Anniversary','Choose an elegant design for a meaningful celebration of love.'],
+  wedding:['Wedding Wishes','Create a thoughtful wedding greeting with a style suited to the couple.'],
+  christmas:['Christmas Greetings','Choose a Christmas design inspired by the traditions and visual style you prefer.'],
+  newyear:['New Year Wishes','Create a fresh, celebratory greeting for the year ahead.'],
+  easter:['Easter Greetings','Choose a design that reflects the meaning and traditions of Easter.'],
+  'good-friday':['Good Friday','Choose a respectful, faith-centred design for Good Friday.'],
+  onam:['Onam Wishes','Create an Onam greeting with Kerala-inspired visual details.'],
+  vishu:['Vishu Wishes','Create a Vishu greeting inspired by the traditions of Kerala.'],
+  'eid-fitr':['Eid al-Fitr','Choose an Eid design with an appropriate cultural and regional style.'],
+  'eid-adha':['Eid al-Adha','Create a thoughtful Eid al-Adha greeting with a suitable design style.'],
+  ramadan:['Ramadan Kareem','Choose a calm, respectful Ramadan design.'],
+  diwali:['Diwali Wishes','Create a Diwali greeting with a regional design style of your choice.'],
+  'ganesh-chaturthi':['Ganesh Chaturthi','Choose a traditional or contemporary festival design.'],
+  navaratri:['Navratri Wishes','Create a Navratri greeting with a suitable regional visual style.'],
+  'kerala-piravi':['Kerala Piravi','Celebrate Kerala with a locally inspired greeting design.']
+ };
+ const regionOptions={
+  default:['auto','kerala','south-india','north-india','india','middle-east','europe','global'],
+  christian:['auto','kerala','south-india','india','middle-east','europe','global'],
+  hindu:['auto','kerala','south-india','north-india','india','global'],
+  muslim:['auto','kerala','south-india','india','middle-east','global']
+ };
+ const labels={auto:'Choose automatically by occasion',kerala:'Kerala', 'south-india':'South India','north-india':'North India',india:'India – General','middle-east':'Middle East',europe:'Europe','global':'Global / Contemporary'};
+ function updateContext(){
+  const value=occasion.value;
+  const group=['christmas','easter','good-friday'].includes(value)?'christian':['eid-fitr','eid-adha','ramadan'].includes(value)?'muslim':['diwali','ganesh-chaturthi','navaratri','holi','krishna-jayanti'].includes(value)?'hindu':'default';
+  const allowed=regionOptions[group];
+  const previous=region.value;
+  region.innerHTML='';
+  allowed.forEach(key=>{const option=document.createElement('option');option.value=key;option.textContent=labels[key];region.appendChild(option)});
+  region.value=allowed.includes(previous)?previous:'auto';
+  const content=titles[value]||['Create Your Greeting','Choose your photo, design, message and regional style to create a personal greeting card.'];
+  if(heading)heading.textContent=content[0];
+  if(intro)intro.textContent=content[1];
+  window.OJILZTAG_REGION_STYLE=region.value;
+  window.OJILZTAG_CURRENT_OCCASION=value;
+ }
+ occasion.addEventListener('change',updateContext);
+ region.addEventListener('change',()=>{window.OJILZTAG_REGION_STYLE=region.value});
+ updateContext();
+})();
+</script>
 <script id="premium-occasion-filtering">
 (()=>{
  const root=document.getElementById('occasionLanding');
