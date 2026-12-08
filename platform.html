@@ -347,6 +347,77 @@ body.editor-mode .region-style-field .editor-help{margin:7px 0 0;color:#718096;f
  body.editor-mode .back-occasions{margin-bottom:12px}
 }
 </style>
+
+<style id="editor-finishing-polish">
+/* Consistent high-contrast, white editor UI */
+body.editor-mode,body.editor-mode .site,body.editor-mode .top,body.editor-mode .shell{background:#f7f8fa!important;color:#202c3b!important}
+body.editor-mode .top{border-bottom:1px solid #e5e9ef}
+body.editor-mode .eyebrow{color:#8a682f!important}
+body.editor-mode .intro{color:#5b6879!important}
+body.editor-mode .section{background:#fff!important;border:1px solid #dfe5ec!important;box-shadow:0 6px 24px rgba(20,35,55,.06)!important;backdrop-filter:none!important}
+body.editor-mode .section-title{color:#1e2c40!important;font-size:clamp(20px,2vw,25px)!important;line-height:1.35}
+body.editor-mode .sub{color:#5f6c7d!important}
+body.editor-mode .field{background:#fff!important;border:1px solid #e4e8ee!important;border-radius:12px!important;padding:14px!important}
+body.editor-mode .field label{color:#26364b!important;font-weight:750!important}
+body.editor-mode .help,body.editor-mode .editor-help{color:#657286!important}
+body.editor-mode .help-inline{color:#667489!important}
+body.editor-mode .input,body.editor-mode select,body.editor-mode textarea,body.editor-mode .field input:not([type=file]){background:#fff!important;color:#202c3b!important;border:1px solid #cbd4df!important;color-scheme:light!important}
+body.editor-mode select option{background:#fff!important;color:#202c3b!important}
+body.editor-mode .input::placeholder,body.editor-mode textarea::placeholder{color:#8793a2!important;opacity:1}
+body.editor-mode .input:focus,body.editor-mode select:focus,body.editor-mode textarea:focus{border-color:#56769b!important;box-shadow:0 0 0 3px rgba(86,118,155,.14)!important;outline:none}
+body.editor-mode .template-choice{background:#fff!important;color:#243449!important;border:1px solid #d8e0e8!important;box-shadow:0 2px 7px rgba(20,35,55,.05)!important}
+body.editor-mode .template-choice[aria-pressed="true"]{background:#edf3f8!important;border:2px solid #456b91!important;box-shadow:0 0 0 2px rgba(69,107,145,.13)!important}
+body.editor-mode .template-name{color:#223247!important;font-weight:800!important}
+body.editor-mode .template-meta{color:#52647a!important}
+body.editor-mode .template-concept{color:#5c6d82!important}
+body.editor-mode .template-check{color:#315d86!important}
+body.editor-mode .catalogue-accordion-content{background:#fff!important}
+body.editor-mode .catalogue-accordion summary{color:#25364b!important}
+body.editor-mode .catalogue-selected{color:#52677e!important}
+body.editor-mode .roadmap-heading strong{color:#24364b!important}
+body.editor-mode .roadmap-heading span:not(.roadmap-spark){color:#637287!important}
+body.editor-mode .roadmap-steps b{color:#26384d!important}
+body.editor-mode .roadmap-steps small{color:#68778a!important}
+body.editor-mode .roadmap-step{background:#fff!important;color:#27394f!important;border-color:#dce3eb!important}
+body.editor-mode .roadmap-step:active,body.editor-mode .roadmap-step:focus-visible{background:#edf3f8!important;border-color:#6685a4!important}
+body.editor-mode .roadmap-arrow{color:#496d91!important}
+body.editor-mode .step{background:#e8eef4!important;color:#2e4d6b!important}
+body.editor-mode .btn-outline{background:#fff!important;color:#26394f!important;border:1px solid #cbd5e0!important}
+body.editor-mode .btn-green{background:#235c45!important;color:#fff!important;border:1px solid #235c45!important}
+body.editor-mode .share-note{color:#5c6b7d!important}
+body.editor-mode .preview-head h2{color:#24364b!important}
+body.editor-mode .preview-head p,body.editor-mode .preview-concept{color:#617187!important}
+body.editor-mode .card-wrap{background:#eef1f5!important;border:1px solid #dce3eb!important}
+body.editor-mode .status{background:#f1f6f2!important;color:#28563c!important;border:1px solid #d2e4d7!important}
+body.editor-mode .status:empty{display:none}
+body.editor-mode .footer{background:#f7f8fa!important;border-top:1px solid #e3e8ee!important}
+body.editor-mode .footer-tagline,body.editor-mode .footer-tagline-secondary,body.editor-mode .footer-credit{color:#657286!important}
+.legacy-landing .premium-categories .category{cursor:pointer}
+.legacy-landing .premium-categories .category:focus-visible{outline:3px solid #9a7a43;outline-offset:3px}
+.legacy-landing .premium-categories .category-link{pointer-events:auto}
+@media(max-width:850px){
+ body.editor-mode .shell{display:flex!important;flex-direction:column!important}
+ body.editor-mode .shell>.section:not(.preview-section){order:1;width:100%}
+ body.editor-mode .preview-section{order:2;width:100%;position:static!important}
+ body.editor-mode .preview-head{margin-top:8px}
+}
+@media(max-width:560px){
+ body.editor-mode .top{padding:12px 12px 8px!important}
+ body.editor-mode .shell{width:calc(100% - 20px)!important;gap:10px!important}
+ body.editor-mode .section{padding:12px!important;border-radius:13px!important}
+ body.editor-mode .field{padding:11px!important;margin:12px 0!important}
+ body.editor-mode .template-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ body.editor-mode .template-choice{align-items:flex-start;min-height:95px!important;padding:7px!important}
+ body.editor-mode .template-thumb{width:48px!important}
+ body.editor-mode .template-name{font-size:11px!important}
+ body.editor-mode .template-meta,body.editor-mode .template-concept{font-size:9px!important;line-height:1.4!important}
+ body.editor-mode .roadmap-steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body.editor-mode .roadmap-step{min-height:55px!important}
+ body.editor-mode .photo-file-picker{display:flex;flex-wrap:wrap;gap:8px}
+ body.editor-mode .photo-file-state{color:#33465c!important}
+ body.editor-mode .help[role="note"]{color:#6b5a35!important;background:#fff9e9;border:1px solid #efe0b6;border-radius:9px;padding:9px}
+}
+</style>
 </head>
 <body>
 
@@ -861,8 +932,7 @@ templates.forEach((t,i)=>{t.photoFrameIndex=i;const c=STYLE_CONCEPTS[t.style]||{
 if(templates.length!==130||new Set(templates.map(t=>t.id)).size!==130||new Set(templates.map(t=>t.name)).size!==130||new Set(templates.map(t=>t.conceptEn)).size!==130)throw new Error('Template catalogue integrity check failed: expected 130 unique IDs, names and concepts.');
 // Assign a permanent decoration identity before the visual catalogue is shuffled.
 templates.forEach((template,index)=>{template.decorationIndex=index;});
-// Shuffle the catalogue on each page load while keeping each template's own frame index stable.
-for(let i=templates.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[templates[i],templates[j]]=[templates[j],templates[i]];}
+// Keep the published catalogue order stable so Christmas and New Year designs remain predictable.
 let activeTemplate=templates[0];
 let selectedTemplateIndex=0;
 const design={name:activeTemplate.name,a:activeTemplate.bg,b:activeTemplate.bg2,gold:activeTemplate.accent};
@@ -2015,9 +2085,19 @@ body.editor-mode .snow{display:block}
   const link=card.querySelector('.category-link');
   const name=card.dataset.name;
   const value=names[name];
-  if(!link||!value)return;
-  link.href='#create-greeting';
-  link.addEventListener('click',event=>{event.preventDefault();openEditor(value)});
+  if(!value)return;
+  card.setAttribute('role','button');
+  card.setAttribute('tabindex','0');
+  card.setAttribute('aria-label','Create a greeting for '+name);
+  if(link)link.href='#create-greeting';
+  card.addEventListener('click',event=>{
+   if(event.target.closest('a'))return;
+   event.preventDefault();openEditor(value);
+  });
+  card.addEventListener('keydown',event=>{
+   if(event.key==='Enter'||event.key===' '){event.preventDefault();openEditor(value)}
+  });
+  if(link)link.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();openEditor(value)});
  });
  const cards=[...document.querySelectorAll('.legacy-landing .category')];
  const filters=[...document.querySelectorAll('.legacy-landing .filter')];
