@@ -14,10 +14,10 @@
 <meta property="og:image:alt" content="OJILZTAG Christmas and New Year Greeting Cards">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://greetings.ojilztag.com/ojilztag-christmas-logo.png">
-<meta name="description" content="Create free personalised greeting cards for birthdays, anniversaries, festivals and special occasions. Add your photo, choose from 100+ premium designs and share. മലയാളം ആശംസകളും ചേർക്കാം!">
+<meta name="description" content="Create free personalised greeting cards for birthdays, anniversaries, festivals and special occasions. Add your photo, choose from 100+ premium designs and share.">
 <meta property="og:title" content="Digital Greetings for Every Occasion | OJILZTAG.COM">
-<meta property="og:description" content="Create a free personalised greeting card for every occasion with your photo, message and 100+ premium designs. മലയാളത്തിലും English-ലും ആശംസകൾ പങ്കിടൂ!">
-<meta name="twitter:title" content="Free Universal Greeting Card Maker | OJILZTAG.COM"><meta name="twitter:description" content="Make free photo greeting cards for every occasion with 100+ premium designs. മലയാളം &amp; English greetings."><title>OJILZTAG.COM | DIGITAL GREETINGS</title>
+<meta property="og:description" content="Create a free personalised greeting card for every occasion with your photo, message and 100+ premium designs.">
+<meta name="twitter:title" content="Free Universal Greeting Card Maker | OJILZTAG.COM"><meta name="twitter:description" content="Make free photo greeting cards for every occasion with 100+ premium designs."><title>OJILZTAG.COM | DIGITAL GREETINGS</title>
 <link rel="canonical" href="https://greetings.ojilztag.com/platform.html">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="shortcut icon" href="/favicon.svg">
@@ -418,6 +418,14 @@ body.editor-mode .footer-tagline,body.editor-mode .footer-tagline-secondary,body
  body.editor-mode .help[role="note"]{color:#6b5a35!important;background:#fff9e9;border:1px solid #efe0b6;border-radius:9px;padding:9px}
 }
 </style>
+
+<style id="english-only-interface">
+html[lang="en"]{font-family:"DM Sans",Arial,sans-serif}
+.ml,[lang="ml"]{display:none!important}
+body.editor-mode .top .eyebrow{letter-spacing:.12em}
+body.editor-mode .intro,body.editor-mode .help,body.editor-mode .sub,
+body.editor-mode .preview-head p,body.editor-mode .share-note{font-family:"DM Sans",Arial,sans-serif}
+</style>
 </head>
 <body>
 
@@ -500,14 +508,14 @@ body.editor-mode .footer-tagline,body.editor-mode .footer-tagline-secondary,body
 <main class="shell">
  <section class="section preview-section">
   <div class="field photo-first-field">
-   <label for="photoInput">Add Your Photo <span class="ml" lang="ml">· നിങ്ങളുടെ ഫോട്ടോ ചേർക്കുക</span></label>
-   <p class="photo-priority-note">✦ Add your photo or a loved one’s photo · നിങ്ങളുടെയോ പ്രിയപ്പെട്ടവരുടെയോ ഫോട്ടോ ചേർക്കാം</p>
-   <div class="photo-file-picker" id="photoFilePicker"><span class="photo-file-button">Add Photo · ഫോട്ടോ ചേർക്കുക</span><span class="photo-file-state" id="photoFileState">No file chosen</span><input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Choose your photo"></div>
-   <p class="help">Choose a clear photo of yourself or someone you love.<span class="ml" lang="ml">നിങ്ങളുടെയോ പ്രിയപ്പെട്ടവരുടെയോ വ്യക്തമായ ഫോട്ടോ ചേർക്കാം.</span></p>
+   <label for="photoInput">Add Your Photo </label>
+   <p class="photo-priority-note">✦ Add your photo or a loved one’s photo</p>
+   <div class="photo-file-picker" id="photoFilePicker"><span class="photo-file-button">Add Photo </span><span class="photo-file-state" id="photoFileState">No file chosen</span><input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Choose your photo"></div>
+   <p class="help">Choose a clear photo of yourself or someone you love.</p>
       <div class="status" id="photoStatus" aria-live="polite">No photo selected yet.</div><button class="btn btn-outline btn-small" id="retryPhotoUpload" type="button" style="display:none;margin-top:8px">Try Again</button>
   </div>
 
-  <div class="preview-head"><h2 id="previewHeading">Your Selected Greeting Card</h2><p id="previewTemplateName">01 · Royal Nativity</p><p id="previewConcept" class="preview-concept">Royal Christmas elegance ·   </p><p>Your changes appear here instantly · നിങ്ങൾ വരുത്തുന്ന മാറ്റങ്ങൾ ഇവിടെ ഉടൻ കാണാം.</p></div>
+  <div class="preview-head"><h2 id="previewHeading">Your Selected Greeting Card</h2><p id="previewTemplateName">01 · Royal Nativity</p><p id="previewConcept" class="preview-concept">Royal Christmas elegance</p><p>Your changes appear here instantly </p></div>
   <div class="card-wrap"><canvas id="card" width="1200" height="1600"></canvas></div>
   <div class="try-another-wrap" style="margin:12px 0"><button class="btn btn-outline wide" id="tryAnotherTemplateShape" type="button">✦ Try Another Template or Shape</button></div>
   <div class="template-nav" aria-label="Browse greeting card designs">
@@ -517,38 +525,38 @@ body.editor-mode .footer-tagline,body.editor-mode .footer-tagline-secondary,body
   <div class="actions">
    <button class="btn btn-green wide" id="share" type="button" disabled>↗ Share This Greeting</button>
   </div>
-  <p class="help" role="note" style="margin-top:10px;color:#ffdf9a;text-align:center">⚠️ Please ensure a stable Wi-Fi or mobile data connection before continuing. · തുടരുന്നതിന് മുമ്പ് നല്ല നെറ്റ്‌വർക്ക് ഉറപ്പാക്കുക.</p>
+  <p class="help" role="note" style="margin-top:10px;color:#ffdf9a;text-align:center">⚠️ Please ensure a stable Wi-Fi or mobile data connection before continuing. </p>
   <p class="share-note">Share the greeting-card link with friends and family using WhatsApp or your preferred app.</p>
   <div class="status" id="mainStatus" role="status" aria-live="polite"></div>
  </section>
  <section class="section">
-  <h2 class="section-title"><span class="step">01</span> Create Your Greeting <span class="ml" lang="ml">· നിങ്ങളുടെ ആശംസാകാർഡ് തയ്യാറാക്കാം</span></h2>
-  <p class="sub">Bring your festive wishes to life. Choose a design, add your photo, write your message and make the card yours.<span class="ml" lang="ml">ഒരു ഡിസൈൻ തിരഞ്ഞെടുക്കൂ, ഫോട്ടോയും സന്ദേശവും ചേർക്കൂ, നിങ്ങളുടെ സ്വന്തം ആശംസാകാർഡ് തയ്യാറാക്കൂ.</span></p>
+  <h2 class="section-title"><span class="step">01</span> Create Your Greeting </h2>
+  <p class="sub">Bring your festive wishes to life. Choose a design, add your photo, write your message and make the card yours.</p>
   <nav class="creation-roadmap" aria-label="Seven simple steps to create and share your greeting">
-   <div class="roadmap-heading"><span class="roadmap-spark">✦</span><div><strong>Create Your Greeting in 8 Easy Steps</strong><span lang="ml">ഓരോ ഘട്ടത്തിലും ടച്ച് ചെയ്താൽ അതത് ഭാഗത്തേക്ക് പോകാം</span></div></div>
+   <div class="roadmap-heading"><span class="roadmap-spark">✦</span><div><strong>Create Your Greeting in 8 Easy Steps</strong></div></div>
    <ol class="roadmap-steps">
-    <li><button type="button" class="roadmap-step" data-roadmap-target="photoInput"><span class="roadmap-number">01</span><span><b>Add a Photo</b><small>ഫോട്ടോ ചേർക്കുക</small></span><span class="roadmap-arrow">›</span></button></li>
-    <li><button type="button" class="roadmap-step" data-roadmap-target="templateField"><span class="roadmap-number">02</span><span><b>Choose Card Template</b><small>കാർഡ് ഡിസൈൻ തിരഞ്ഞെടുക്കുക</small></span><span class="roadmap-arrow">›</span></button></li>
-    <li><button type="button" class="roadmap-step" data-roadmap-target="photoShapeField"><span class="roadmap-number">03</span><span><b>Choose Photo Shape</b><small>ഫോട്ടോയുടെ ആകൃതി തിരഞ്ഞെടുക്കുക</small></span><span class="roadmap-arrow">›</span></button></li>
-    <li><button type="button" class="roadmap-step" data-roadmap-target="recipientName"><span class="roadmap-number">04</span><span><b>Recipient’s Name</b><small>ലഭിക്കുന്നയാളുടെ പേര്</small></span><span class="roadmap-arrow">›</span></button></li>
-    <li><button type="button" class="roadmap-step" data-roadmap-target="senderName"><span class="roadmap-number">05</span><span><b>Your Name</b><small>അയക്കുന്നയാളുടെ പേര്</small></span><span class="roadmap-arrow">›</span></button></li>
-    <li><button type="button" class="roadmap-step" data-roadmap-target="messageChoice"><span class="roadmap-number">06</span><span><b>Choose or Edit Greeting</b><small>ആശംസ തിരഞ്ഞെടുക്കുക / തിരുത്തുക</small></span><span class="roadmap-arrow">›</span></button></li>
-    <li><button type="button" class="roadmap-step" data-roadmap-target="previewHeading"><span class="roadmap-number">07</span><span><b>Review &amp; Share</b><small>പരിശോധിച്ച് ഷെയർ ചെയ്യുക</small></span><span class="roadmap-arrow">›</span></button></li>
-    <li><button type="button" class="roadmap-step" data-roadmap-share><span class="roadmap-number">08</span><span><b>Share This Link</b><small>നിങ്ങളുടെ പ്രിയപ്പെട്ടവർക്കായി ഷെയർ ചെയ്യുക</small></span><span class="roadmap-arrow">↗</span></button></li>
+    <li><button type="button" class="roadmap-step" data-roadmap-target="photoInput"><span class="roadmap-number">01</span><span><b>Add a Photo</b><small> </small></span><span class="roadmap-arrow">›</span></button></li>
+    <li><button type="button" class="roadmap-step" data-roadmap-target="templateField"><span class="roadmap-number">02</span><span><b>Choose Card Template</b><small>  </small></span><span class="roadmap-arrow">›</span></button></li>
+    <li><button type="button" class="roadmap-step" data-roadmap-target="photoShapeField"><span class="roadmap-number">03</span><span><b>Choose Photo Shape</b><small>  </small></span><span class="roadmap-arrow">›</span></button></li>
+    <li><button type="button" class="roadmap-step" data-roadmap-target="recipientName"><span class="roadmap-number">04</span><span><b>Recipient’s Name</b><small> </small></span><span class="roadmap-arrow">›</span></button></li>
+    <li><button type="button" class="roadmap-step" data-roadmap-target="senderName"><span class="roadmap-number">05</span><span><b>Your Name</b><small> </small></span><span class="roadmap-arrow">›</span></button></li>
+    <li><button type="button" class="roadmap-step" data-roadmap-target="messageChoice"><span class="roadmap-number">06</span><span><b>Choose or Edit Greeting</b><small>  / </small></span><span class="roadmap-arrow">›</span></button></li>
+    <li><button type="button" class="roadmap-step" data-roadmap-target="previewHeading"><span class="roadmap-number">07</span><span><b>Review &amp; Share</b><small>  </small></span><span class="roadmap-arrow">›</span></button></li>
+    <li><button type="button" class="roadmap-step" data-roadmap-share><span class="roadmap-number">08</span><span><b>Share This Link</b><small>   </small></span><span class="roadmap-arrow">↗</span></button></li>
    </ol>
   </nav>
   
   <details class="template-field photo-shape-group catalogue-accordion" id="templateField" open>
-   <summary><span>Choose Your Card Design <span class="ml" lang="ml">· കാർഡ് ഡിസൈൻ തിരഞ്ഞെടുക്കുക</span><small class="catalogue-selected" id="templateSelectedSummary">Selected: Template 01</small></span></summary>
+   <summary><span>Choose Your Card Design <small class="catalogue-selected" id="templateSelectedSummary">Selected: Template 01</small></span></summary>
    <div class="catalogue-accordion-content">
-   <p class="help" style="margin:0 0 12px">Choose your preferred greeting card template first. Each design keeps its own festive layout, colours and decorations.<span class="ml" lang="ml">100+ സൗജന്യ ടെംപ്ലേറ്റുകൾ — ഓരോന്നിനും തനതായ നിറക്കൂട്ട്, ആഘോഷ അലങ്കാരം, ഫോട്ടോ ഫ്രെയിം ശൈലി. എല്ലാം ഒരേ മനോഹരമായ കാർഡ് വലുപ്പത്തിൽ.</span></p>
+   <p class="help" style="margin:0 0 12px">Choose your preferred greeting card template first. Each design keeps its own festive layout, colours and decorations.</p>
    <div class="template-grid" id="templateGrid" aria-label="Choose from 100+ Free Christmas card templates"></div>
    <button class="template-load-more" id="templateLoadMore" type="button">Load More Designs · 10 / 100</button>
    <div class="status" id="templateStatus" aria-live="polite">Template 01 · Selected</div>
    </div>
   </details>
   <details class="field photo-shape-field photo-shape-group catalogue-accordion" id="photoShapeField" open>
-   <summary><span>Choose Your Photo Frame <span class="ml" lang="ml">· ഫോട്ടോ ഫ്രെയിം തിരഞ്ഞെടുക്കുക</span><small class="catalogue-selected" id="photoShapeSelectedSummary">Selected: Template Default</small></span></summary>
+   <summary><span>Choose Your Photo Frame <small class="catalogue-selected" id="photoShapeSelectedSummary">Selected: Template Default</small></span></summary>
    <div class="catalogue-accordion-content">
    <p class="help" style="margin:0 0 10px">Select one frame from the quick presets or the full collection below. Both are part of the same selection.</p>
    <div class="quick-shape-grid" id="quickShapeGrid" aria-label="8 quick photo frame presets"></div>
@@ -558,9 +566,9 @@ body.editor-mode .footer-tagline,body.editor-mode .footer-tagline-secondary,body
    <div class="status" id="photoShapeStatus" aria-live="polite">Template Default · Selected</div>
    </div>
   </details>
-  <div class="field"><label for="recipientName">Recipient Name <span class="ml" lang="ml">· ലഭിക്കുന്നയാളുടെ പേര്</span></label><input class="input" id="recipientName" type="text" maxlength="36" autocomplete="name" placeholder="Enter recipient name"></div>
-  <div class="field"><label for="senderName">Your Name <span class="ml" lang="ml">· നിങ്ങളുടെ പേര്</span></label><input class="input" id="senderName" type="text" maxlength="36" autocomplete="name" placeholder="Enter your name"><p class="help"><span class="ml" lang="ml">കാർഡിന്റെ താഴെ “WITH LOVE” എന്നതിന് ശേഷം നിങ്ങളുടെ പേര് വരും.</span></p></div>
-  <div class="field"><label for="occasion">Choose Your Occasion <span class="ml" lang="ml">· ആശംസയുടെ അവസരം തിരഞ്ഞെടുക്കുക</span></label>
+  <div class="field"><label for="recipientName">Recipient Name </label><input class="input" id="recipientName" type="text" maxlength="36" autocomplete="name" placeholder="Enter recipient name"></div>
+  <div class="field"><label for="senderName">Your Name </label><input class="input" id="senderName" type="text" maxlength="36" autocomplete="name" placeholder="Enter your name"><p class="help"></p></div>
+  <div class="field"><label for="occasion">Choose Your Occasion </label>
    <select class="input" id="occasion" aria-label="Choose greeting occasion">
     <optgroup label="Kerala Festivals">
      <option value="onam">Onam</option><option value="vishu">Vishu</option><option value="kerala-piravi">Kerala Piravi</option><option value="thiruvathira">Thiruvathira</option><option value="pongal">Pongal</option><option value="puthandu">Puthandu</option><option value="ugadi">Ugadi</option><option value="baisakhi">Baisakhi</option><option value="bihu">Bihu</option><option value="lohri">Lohri</option>
@@ -579,17 +587,17 @@ body.editor-mode .footer-tagline,body.editor-mode .footer-tagline-secondary,body
     </optgroup>
    </select>
   </div>
-  <div class="field region-style-field"><label for="greetingRegion">Design Region / Style <span class="ml" lang="ml">· പ്രദേശവും ശൈലിയും</span></label>
+  <div class="field region-style-field"><label for="greetingRegion">Design Region / Style </label>
    <select class="input" id="greetingRegion" aria-label="Choose regional design style">
     <option value="auto">Choose automatically by occasion</option>
     <option value="kerala">Kerala</option><option value="south-india">South India</option><option value="north-india">North India</option><option value="india">India – General</option><option value="middle-east">Middle East</option><option value="europe">Europe</option><option value="global">Global / Contemporary</option>
    </select><p class="editor-help">Regional styling will guide the background, colour palette and cultural details of the selected greeting.</p>
   </div>
-  <div class="field"><label for="messageChoice">Choose Your Message <span class="ml" lang="ml">· സന്ദേശം തിരഞ്ഞെടുക്കുക</span></label>
-   <select id="messageChoice"><option value="">Select a greeting · ആശംസ തിരഞ്ഞെടുക്കുക</option></select>
+  <div class="field"><label for="messageChoice">Choose Your Message </label>
+   <select id="messageChoice"><option value="">Select a greeting ·  </option></select>
   </div>
   <div class="field">
-   <label for="message">Your Greeting Message <span class="ml" lang="ml">· നിങ്ങളുടെ ആശംസാ സന്ദേശം</span></label>
+   <label for="message">Your Greeting Message </label>
    <textarea id="message" maxlength="160" placeholder="Write your greeting message…">Wishing you happiness, love and beautiful moments today and always.</textarea>
    
   </div>
@@ -906,29 +914,29 @@ const nextPremiumDesigns=[
 ];
 templates.push(...nextPremiumDesigns);
 const STYLE_CONCEPTS={
-royal:{en:'Royal Christmas elegance with rich ornament details.',ml:"സമ്പന്നമായ അലങ്കാരങ്ങളോടെ രാജകീയ ക്രിസ്മസ് ഭംഗി."},
-snow:{en:'A calm winter look with crisp frost and silver accents.',ml:"മഞ്ഞുതുള്ളികളുടെ തണുപ്പും വെള്ളിനിറത്തിന്റെ തിളക്കവും ചേർന്ന ശാന്തമായ ശൈലി."},
-bethlehem:{en:'A Bethlehem-inspired night sky with celestial highlights.',ml:"ബേത്‌ലഹേമിന്റെ ഓർമ്മകൾ ഉണർത്തുന്ന നക്ഷത്രനിറഞ്ഞ രാത്രി."},
-poinsettia:{en:'Festive floral artwork with warm, graceful colours.',ml:"ഉത്സവത്തിന്റെ നിറങ്ങൾ ചേർന്ന മനോഹരമായ പുഷ്പാലങ്കാരം."},
-nordic:{en:'Minimal Nordic greenery with refined natural details.',ml:"പ്രകൃതിയുടെ ലാളിത്യവും പച്ചപ്പിന്റെ ഭംഗിയും നിറഞ്ഞ നോർഡിക് ശൈലി."},
-candy:{en:'Playful candy colours and cheerful seasonal accents.',ml:"മിഠായിയുടെ നിറങ്ങളും സന്തോഷം പകരുന്ന ആഘോഷ അലങ്കാരങ്ങളും."},
-kerala:{en:'A Kerala-inspired festive palette with traditional warmth.',ml:"കേരളത്തിന്റെ പാരമ്പര്യവും ആഘോഷച്ചൂടും നിറഞ്ഞ നിറക്കൂട്ട്."},
-window:{en:'Cathedral-inspired geometry with jewel-like glass colours.',ml:"വർണ്ണക്കണ്ണാടികളുടെ ഭംഗിയിൽ നിന്ന് പ്രചോദനം ഉൾക്കൊണ്ട രൂപകൽപ്പന."},
-rustic:{en:'Rustic textures with warm wood and handcrafted charm.',ml:"തടി അലങ്കാരങ്ങളുടെ ഊഷ്മളതയും കൈപ്പണിയുടെ മനോഹാരിതയും."},
-starlight:{en:'A modern luxury look with luminous, elegant accents.',ml:"നക്ഷത്രത്തിളക്കവും സ്വർണ്ണ അലങ്കാരങ്ങളും ചേർന്ന ആധുനിക ശൈലി."},
-nativity:{en:'A meaningful Nativity theme with a peaceful festive mood.',ml:"തിരുപ്പിറവിയുടെ സന്ദേശം പകരുന്ന ശാന്തവും അർത്ഥവത്തുമായ രൂപകൽപ്പന."},
-chapel:{en:'Classic chapel-inspired artwork with timeless details.',ml:"പള്ളിയുടെ പരമ്പരാഗത ഭംഗിയും കാലാതീതമായ അലങ്കാരങ്ങളും."},
-evergreen:{en:'Evergreen botanical styling with a premium gold finish.',ml:"നിത്യഹരിത ഇലകളുടെ ഭംഗിയും സ്വർണ്ണത്തിന്റെ പ്രൗഢിയും."},
-wreath:{en:'Traditional wreath and ribbon details for a warm welcome.',ml:"പരമ്പരാഗത ക്രിസ്മസ് റീത്തും റിബൺ അലങ്കാരങ്ങളും."},
-candlelight:{en:'A gentle candlelit atmosphere with a warm glow.',ml:"മെഴുകുതിരിയുടെ മൃദുവായ വെളിച്ചം പകരുന്ന ഊഷ്മള അന്തരീക്ഷം."},
-angelic:{en:'A graceful angelic theme with soft winter details.',ml:"മാലാഖയുടെ ഭംഗിയും മഞ്ഞുകാലത്തിന്റെ മൃദുലതയും."},
-holly:{en:'Classic holly and berry details in festive colours.',ml:"ഹോളി ഇലകളും ചുവന്ന ബെറികളും ചേർന്ന പരമ്പരാഗത ക്രിസ്മസ് അലങ്കാരം."},
-ornament:{en:'Polished ornament details with a sophisticated finish.',ml:"മിനുക്കമുള്ള ക്രിസ്മസ് അലങ്കാരങ്ങളും ആഡംബരപൂർണ്ണമായ ഭംഗിയും."},
-village:{en:'A storybook winter village with cosy seasonal charm.',ml:"മഞ്ഞുപുതഞ്ഞ ഗ്രാമത്തിന്റെ കഥാപുസ്തകസമാനമായ മനോഹാരിത."},
-bells:{en:'Joyful bell motifs with bright celebratory accents.',ml:"ആഘോഷത്തിന്റെ സന്തോഷം പകരുന്ന മണികളുടെ മനോഹരമായ രൂപങ്ങൾ."},
-multipanel:{en:'A refined multi-panel colour composition with layered jewel tones and champagne-gold detailing.',ml:'ജ്വൽ ടോണുകളും ഷാംപെയ്ൻ ഗോൾഡ് ഡീറ്റെയിൽസും ചേർന്ന പ്രീമിയം മൾട്ടി-പാനൽ നിറക്കൂട്ട്.'}
+royal:{en:'Royal Christmas elegance with rich ornament details.',ml:"    ."},
+snow:{en:'A calm winter look with crisp frost and silver accents.',ml:"      ."},
+bethlehem:{en:'A Bethlehem-inspired night sky with celestial highlights.',ml:"‌    ."},
+poinsettia:{en:'Festive floral artwork with warm, graceful colours.',ml:"    ."},
+nordic:{en:'Minimal Nordic greenery with refined natural details.',ml:"      ."},
+candy:{en:'Playful candy colours and cheerful seasonal accents.',ml:"     ."},
+kerala:{en:'A Kerala-inspired festive palette with traditional warmth.',ml:"    ."},
+window:{en:'Cathedral-inspired geometry with jewel-like glass colours.',ml:"     ."},
+rustic:{en:'Rustic textures with warm wood and handcrafted charm.',ml:"    ."},
+starlight:{en:'A modern luxury look with luminous, elegant accents.',ml:"     ."},
+nativity:{en:'A meaningful Nativity theme with a peaceful festive mood.',ml:"     ."},
+chapel:{en:'Classic chapel-inspired artwork with timeless details.',ml:"    ."},
+evergreen:{en:'Evergreen botanical styling with a premium gold finish.',ml:"    ."},
+wreath:{en:'Traditional wreath and ribbon details for a warm welcome.',ml:"    ."},
+candlelight:{en:'A gentle candlelit atmosphere with a warm glow.',ml:"     ."},
+angelic:{en:'A graceful angelic theme with soft winter details.',ml:"   ."},
+holly:{en:'Classic holly and berry details in festive colours.',ml:"       ."},
+ornament:{en:'Polished ornament details with a sophisticated finish.',ml:"    ."},
+village:{en:'A storybook winter village with cosy seasonal charm.',ml:"   ."},
+bells:{en:'Joyful bell motifs with bright celebratory accents.',ml:"     ."},
+multipanel:{en:'A refined multi-panel colour composition with layered jewel tones and champagne-gold detailing.',ml:'       - .'}
 };
-templates.forEach((t,i)=>{t.photoFrameIndex=i;const c=STYLE_CONCEPTS[t.style]||{en:'A distinctive festive design with a coordinated colour palette.',ml:'ഒത്തിണങ്ങിയ നിറങ്ങളോടുകൂടിയ പ്രത്യേക ആഘോഷ ഡിസൈൻ.'};t.conceptEn=t.mood+' palette · '+c.en+' Christmas warmth · New Year hope.';t.conceptMl=t.mood+' · '+c.ml;});
+templates.forEach((t,i)=>{t.photoFrameIndex=i;const c=STYLE_CONCEPTS[t.style]||{en:'A distinctive festive design with a coordinated colour palette.',ml:'    .'};t.conceptEn=t.mood+' palette · '+c.en+' Christmas warmth · New Year hope.';t.conceptMl=t.mood+' · '+c.ml;});
 if(templates.length!==130||new Set(templates.map(t=>t.id)).size!==130||new Set(templates.map(t=>t.name)).size!==130||new Set(templates.map(t=>t.conceptEn)).size!==130)throw new Error('Template catalogue integrity check failed: expected 130 unique IDs, names and concepts.');
 // Assign a permanent decoration identity before the visual catalogue is shuffled.
 templates.forEach((template,index)=>{template.decorationIndex=index;});
@@ -1080,7 +1088,7 @@ async function compressPhotoForDrive(file){
    if(blob.size<=targetBytes)return blob;
   }
   if(best&&best.size<=targetBytes)return best;
-  throw new Error('ഈ ഫോട്ടോ 1 MB-ൽ താഴെയാക്കാൻ കഴിഞ്ഞില്ല. ദയവായി മറ്റൊരു ചെറിയ ഫോട്ടോ തിരഞ്ഞെടുക്കുക.');
+  throw new Error('  1 MB-  .     .');
  }finally{URL.revokeObjectURL(objectUrl)}
 }
 function blobOf(c,type='image/png'){return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(new Error('Could not export image')),type,.94))}
@@ -1313,7 +1321,7 @@ document.querySelector('.creation-roadmap')?.addEventListener('click',async even
  const shareLink=event.target.closest('[data-roadmap-share]');
  if(shareLink){
   const shareUrl='https://greetings.ojilztag.com/platform.html';
-  const shareMessage='🎄Create A Personalized Greeting Card And Share Your Heartfelt Wishes With The People Who Matter Most. ❤️\n\n💌 നിങ്ങളുടെ Greeting Card 🎨 Free 100+ Premium Designs-ൽ നിന്ന് മനോഹരമായ കാർഡ് തയ്യാറാക്കാം!\n\n👉 '+shareUrl+'\n\nഇത് നിങ്ങളുടെ പ്രിയപ്പെട്ടവർക്കു Share ചെയ്യൂ! 👍\n\nThank You ❤️';const shareData={title:'Create Your Own Greeting Card',text:shareMessage};
+  const shareMessage='🎄Create A Personalized Greeting Card And Share Your Heartfelt Wishes With The People Who Matter Most. ❤️\n\n💌  Greeting Card 🎨 Free 100+ Premium Designs-    !\n\n👉 '+shareUrl+'\n\n   Share ! 👍\n\nThank You ❤️';const shareData={title:'Create Your Own Greeting Card',text:shareMessage};
   try{
    if(navigator.share){await navigator.share(shareData);}
    else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareUrl);alert('Link copied! Share it with your relatives and loved ones.');}
@@ -1833,7 +1841,7 @@ $('share').onclick=async()=>{
   blob=await blobOf(canvas,'image/png');
   file=new File([blob],currentId+'_GREETING.png',{type:'image/png',lastModified:Date.now()});
   const shareUrl='https://greetings.ojilztag.com/platform.html';
-  const text='✨ Create A Personalised Greeting Card For Every Occasion And Share Your Wishes With The People Who Matter Most. ❤️\n\n💌 നിങ്ങളുടെ Greeting Card 🎨 Free 100+ Premium Designs-ൽ നിന്ന് മനോഹരമായ കാർഡ് തയ്യാറാക്കാം!\n\n👉 '+shareUrl+'\n\nഇത് നിങ്ങളുടെ പ്രിയപ്പെട്ടവർക്കു Share ചെയ്യൂ! 👍\n\nThank You ❤️';
+  const text='✨ Create A Personalised Greeting Card For Every Occasion And Share Your Wishes With The People Who Matter Most. ❤️\n\n💌  Greeting Card 🎨 Free 100+ Premium Designs-    !\n\n👉 '+shareUrl+'\n\n   Share ! 👍\n\nThank You ❤️';
   const supportsImageShare=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}));
   trackEvent('share_started',{channel:supportsImageShare?'native-image-share':'text-link-fallback'});
   if(supportsImageShare){
