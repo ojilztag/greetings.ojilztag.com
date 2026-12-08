@@ -492,19 +492,19 @@ body.editor-mode .region-style-field .editor-help{margin:7px 0 0;color:#718096;f
   <div class="field"><label for="occasion">Choose Your Occasion <span class="ml" lang="ml">· ആശംസയുടെ അവസരം തിരഞ്ഞെടുക്കുക</span></label>
    <select class="input" id="occasion" aria-label="Choose greeting occasion">
     <optgroup label="Kerala Festivals">
-     <option value="onam">Onam</option><option value="vishu">Vishu</option><option value="kerala-piravi">Kerala Piravi</option><option value="thiruvathira">Thiruvathira</option>
+     <option value="onam">Onam</option><option value="vishu">Vishu</option><option value="kerala-piravi">Kerala Piravi</option><option value="thiruvathira">Thiruvathira</option><option value="pongal">Pongal</option><option value="puthandu">Puthandu</option><option value="ugadi">Ugadi</option><option value="baisakhi">Baisakhi</option><option value="bihu">Bihu</option><option value="lohri">Lohri</option>
     </optgroup>
     <optgroup label="Hindu Festivals">
-     <option value="diwali">Diwali</option><option value="navaratri">Navaratri</option><option value="ganesh-chaturthi">Ganesh Chaturthi</option><option value="holi">Holi</option><option value="krishna-jayanti">Krishna Janmashtami</option>
+     <option value="diwali">Diwali</option><option value="navaratri">Navratri</option><option value="durga-puja">Durga Puja</option><option value="dussehra">Dussehra</option><option value="ganesh-chaturthi">Ganesh Chaturthi</option><option value="holi">Holi</option><option value="krishna-jayanti">Krishna Janmashtami</option><option value="raksha-bandhan">Raksha Bandhan</option><option value="makar-sankranti">Makar Sankranti</option>
     </optgroup>
     <optgroup label="Christian">
      <option value="christmas">Christmas</option><option value="newyear">New Year</option><option value="easter">Easter</option><option value="good-friday">Good Friday</option>
     </optgroup>
     <optgroup label="Muslim">
-     <option value="eid-fitr">Eid al-Fitr</option><option value="eid-adha">Eid al-Adha</option><option value="ramadan">Ramadan</option>
+     <option value="eid-fitr">Eid al-Fitr</option><option value="eid-adha">Eid al-Adha</option><option value="ramadan">Ramadan Kareem</option><option value="milad-un-nabi">Milad-un-Nabi</option>
     </optgroup>
     <optgroup label="Personal & Family">
-     <option value="birthday" selected>Birthday</option><option value="anniversary">Wedding Anniversary</option><option value="wedding">Wedding</option><option value="engagement">Engagement</option><option value="congratulations">Congratulations</option><option value="thank-you">Thank You</option><option value="get-well">Get Well Soon</option><option value="welcome">Welcome</option><option value="farewell">Farewell</option><option value="love">Love & Friendship</option><option value="custom">Just Because</option>
+     <option value="birthday" selected>Birthday</option><option value="anniversary">Wedding Anniversary</option><option value="wedding">Wedding</option><option value="engagement">Engagement</option><option value="congratulations">Congratulations</option><option value="thank-you">Thank You & Appreciation</option><option value="get-well">Get Well Soon</option><option value="welcome">Welcome / New Beginnings</option><option value="farewell">Farewell</option><option value="love">Love & Friendship</option><option value="family">Family Wishes</option><option value="graduation">Graduation</option><option value="new-job">New Job</option><option value="housewarming">Housewarming</option><option value="miss-you">Thinking of You / Miss You</option><option value="custom">Just Because</option>
     </optgroup>
    </select>
   </div>
@@ -2001,7 +2001,7 @@ body.editor-mode .snow{display:block}
 (function(){
  const select=document.getElementById('occasion');
  const names={
-  'Birthday':'birthday','Anniversary':'anniversary','Wedding':'wedding','Christmas':'christmas','New Year':'newyear','Easter':'easter','Onam':'onam','Vishu':'vishu','Graduation':'congratulations','Thank You':'thank-you','Engagement':'engagement','Congratulations':'congratulations','Kerala Piravi':'kerala-piravi','Good Friday':'good-friday','Eid al-Fitr':'eid-fitr','Eid al-Adha':'eid-adha','Ramadan':'ramadan','Diwali':'diwali','Ganesh Chaturthi':'ganesh-chaturthi','Navratri':'navaratri',"Mother's Day":'custom',"Father's Day":'custom',"Valentine's Day":'love','Friendship':'love','Housewarming':'welcome','Baby Shower':'custom','Get Well Soon':'get-well','Farewell':'farewell'
+  'Birthday Wishes':'birthday','Birthday':'birthday','Love & Anniversary':'anniversary','Anniversary':'anniversary','Family Wishes':'family','Wedding & Engagement':'wedding','Wedding':'wedding','Engagement':'engagement','Christmas':'christmas','New Year':'newyear','Easter':'easter','Onam':'onam','Vishu':'vishu','Graduation':'graduation','New Beginnings':'welcome','Care & Personal Wishes':'get-well','Thank You & Appreciation':'thank-you','Thank You':'thank-you','Congratulations':'congratulations','Kerala Piravi':'kerala-piravi','Good Friday':'good-friday','Palm Sunday':'good-friday','Eid al-Fitr':'eid-fitr','Eid al-Adha':'eid-adha','Ramadan Kareem':'ramadan','Diwali':'diwali','Ganesh Chaturthi':'ganesh-chaturthi','Navratri & Durga Puja':'navaratri','Makar Sankranti & Pongal':'pongal','Raksha Bandhan & Bhai Dooj':'raksha-bandhan','National Days':'custom','Puthandu':'puthandu','Ugadi & Gudi Padwa':'ugadi','Baisakhi, Bihu & Lohri':'baisakhi','Buddha Purnima':'custom','Mahavir Jayanti':'custom','Guru Nanak Jayanti & Vaisakhi':'baisakhi','Milad-un-Nabi':'milad-un-nabi'
  };
  function openEditor(value){
   if(!select)return;
